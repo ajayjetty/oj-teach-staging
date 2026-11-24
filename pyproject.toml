@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oj-teach"
+version = "0.1.0.dev0"
+description = "Train, evaluate, export and serve a small one-job model."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = [
+  "numpy==2.0.2",
+  "pillow==11.3.0",
+  "onnxruntime==1.19.2",
+]
+
+[project.optional-dependencies]
+train = ["torch==2.8.0", "onnx==1.18.0"]
+test = ["pytest==8.4.2"]
+
+[project.scripts]
+oj-teach = "oj_teach.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+oj_teach = ["demo.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

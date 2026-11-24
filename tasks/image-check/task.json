@@ -1,0 +1,33 @@
+{
+  "name": "image-check",
+  "question": "Does this photo show a pothole?",
+  "positive_label": "pothole",
+  "negative_label": "no_pothole",
+  "dataset": {
+    "title": "Urban Civic Issues Image Dataset: Potholes and Garbage (QR4Change)",
+    "mendeley_id": "zndzygc3p3",
+    "version": 2,
+    "doi": "10.17632/zndzygc3p3.2",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "positive_folder_id": "7e90d513-bcc6-428c-a171-2c358628cf7c",
+    "negative_folder_id": "a17c191d-f252-41d2-a956-c805411e3007",
+    "positive_files": 1004,
+    "negative_files": 1962
+  },
+  "image_size": 128,
+  "split": {
+    "seed": 20261123,
+    "validation_fraction": 0.15,
+    "test_fraction": 0.15,
+    "near_duplicate_bits": 6
+  },
+  "train": {
+    "seed": 20261123,
+    "epochs": 30,
+    "batch_size": 32,
+    "learning_rate": 0.002,
+    "weight_decay": 0.0001,
+    "threads": 2
+  }
+}
