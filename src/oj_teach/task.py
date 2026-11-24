@@ -7,6 +7,9 @@ from pathlib import Path
 from typing import Any
 
 
+RIGHTS_FIELDS = ("commercial_use", "resale_of_trained_model", "attribution", "checked_on", "basis")
+
+
 @dataclass(frozen=True)
 class Task:
     root: Path
@@ -16,6 +19,13 @@ class Task:
     def load(cls, root: str | Path) -> "Task":
         path = Path(root).resolve()
         return cls(path, json.loads((path / "task.json").read_text()))
+
+    def require_rights(self) -> None:
+        """Refuse to train on a dataset whose usage rights are not recorded."""
+        rights = self.config.get("dataset", {}).get("rights", {})
+        missing = [key for key in RIGHTS_FIELDS if not rights.get(key)]
+        if missing:
+            raise ValueError(f"The task's dataset rights are not recorded: {', '.join(missing)}.")
 
     @property
     def name(self) -> str:

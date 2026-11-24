@@ -12,6 +12,13 @@
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "positive_folder_id": "7e90d513-bcc6-428c-a171-2c358628cf7c",
     "negative_folder_id": "a17c191d-f252-41d2-a956-c805411e3007",
+    "rights": {
+      "commercial_use": "allowed by CC BY 4.0, with attribution",
+      "resale_of_trained_model": "not prohibited by CC BY 4.0, but unconfirmed: the record warns that third-party content may need further permission and the dataset includes images gathered from other sources. Needs legal review before any sale.",
+      "attribution": "Maske, Jakate, Thakare, Lokhande. Urban Civic Issues Image Dataset: Potholes and Garbage (QR4Change), version 2, Mendeley Data, doi:10.17632/zndzygc3p3.2. Licensed CC BY 4.0. Images were resized for training.",
+      "checked_on": "2026-11-23",
+      "basis": "data_licence field of the Mendeley Data public API record for this dataset. This is not legal advice."
+    },
     "positive_files": 1004,
     "negative_files": 1962
   },

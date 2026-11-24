@@ -94,6 +94,7 @@ def predict_scores(model: nn.Module, images: np.ndarray, batch_size: int = 64) -
 
 def train(task: Task, epochs: int | None = None) -> dict[str, Any]:
     """Train, keep the best validation epoch, pick the threshold on validation only."""
+    task.require_rights()
     settings = task.config["train"]
     torch.set_num_threads(int(settings["threads"]))
     torch.manual_seed(settings["seed"])

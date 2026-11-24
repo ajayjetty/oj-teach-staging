@@ -20,7 +20,8 @@ from oj_teach.predictor import Predictor
 from oj_teach.preprocess import BadImage, decode
 from oj_teach.serve import make_server
 from oj_teach.split import assign_groups, dhash, leakage_problems, make_split, near_duplicate_groups
-from oj_teach.task import Task, read_json
+from oj_teach.packs import resolve_task
+from oj_teach.task import RIGHTS_FIELDS, Task, read_json
 from oj_teach.train import train
 
 
@@ -43,7 +44,7 @@ def trained(tmp_path_factory):
     root.mkdir(parents=True)
     config = {
         "name": "toy", "question": "Dark blob?", "positive_label": "pothole", "negative_label": "no_pothole",
-        "dataset": {"license": "CC BY 4.0", "doi": "x", "mendeley_id": "x", "version": 1,
+        "dataset": {"license": "CC BY 4.0", "doi": "x", "mendeley_id": "x", "version": 1, "rights": {k: "made up" for k in RIGHTS_FIELDS},
                     "positive_folder_id": "p", "negative_folder_id": "n"},
         "image_size": 48,
         "split": {"seed": 1, "validation_fraction": 0.2, "test_fraction": 0.2, "near_duplicate_bits": 2},
@@ -199,3 +200,19 @@ def test_server_answers_and_refuses(trained):
     finally:
         server.shutdown()
         server.server_close()
+
+
+def test_training_refuses_unrecorded_rights(tmp_path):
+    (tmp_path / "task.json").write_text(json.dumps({"name": "t", "dataset": {"rights": {"commercial_use": "yes"}}}))
+    with pytest.raises(ValueError, match="resale_of_trained_model"):
+        train(Task.load(tmp_path))
+
+
+def test_pack_task_resolves_without_core_change(tmp_path, monkeypatch):
+    class Entry:
+        def load(self):
+            return lambda: tmp_path
+    monkeypatch.setattr("oj_teach.packs.installed", lambda: {"road-pack": Entry()})
+    assert resolve_task("road-pack") == tmp_path
+    with pytest.raises(ValueError, match="No task"):
+        resolve_task("missing")

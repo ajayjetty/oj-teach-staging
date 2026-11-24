@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from .packs import resolve_task
 from .preprocess import BadImage
 from .task import Task
 
@@ -43,7 +44,11 @@ def parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
-    task = Task.load(args.task)
+    try:
+        task = Task.load(resolve_task(args.task))
+    except ValueError as error:
+        print(error, file=sys.stderr)
+        return 2
     if args.command == "manifest":
         from .data import build_manifest
         manifest = build_manifest(task)
