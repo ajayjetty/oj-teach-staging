@@ -9,3 +9,4 @@ __pycache__/
 # Dataset images are never committed. `oj-teach fetch` downloads them.
 data/
 .DS_Store
+build/

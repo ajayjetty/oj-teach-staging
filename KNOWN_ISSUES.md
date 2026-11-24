@@ -16,7 +16,7 @@ Each line says what happens, how often if known, and what to do.
 7. **Non-road photos are not refused.** The model always answers pothole or no pothole, even for a photo of a cat. How often it says pothole on such images is not measured. In one browser check, a blank grey image scored 0.677 against the 0.747 cutoff, so content-free images can land close to a "pothole" answer.
 8. **The score is not a calibrated probability.** The demo says so. The decision threshold, 0.747, was chosen on validation images to maximize F1.
 9. **One training seed.** Run-to-run variation has not been measured.
-10. **Near-duplicate detection is imperfect.** The perceptual hash can miss heavily cropped or rotated copies, so some leakage across sets is possible.
+10. **Some near-duplicates cross sets.** Zero pairs at the 6-bit grouping rule, but a looser check found 23 cross-set pairs touching 4 of 392 test images, including frames from the same drive. The effect on test figures is unmeasured and likely small. *Do:* V2 groups by drive or source, with a looser rule, on a fresh test set.
 11. **Latency excludes decoding.** The 0.45 ms median covers model inference only, on one machine. Decoding a large photo takes longer and was not measured.
 
 ## Low
@@ -27,4 +27,4 @@ Each line says what happens, how often if known, and what to do.
 15. **The demo server is for local use.** It binds to 127.0.0.1 and has no sign-in. Do not expose it to a network.
 16. **No CI is configured.** Tests were run by hand.
 17. **Quality standard level not claimed.** Level 1 and level 2 checks have not been run and recorded in an evidence file.
-18. **Measured figures predate the threshold search fix.** The 0.747 threshold and every result in `results/` were produced when the threshold search rounded candidates to 3 decimals, which could skip the best threshold. The search now tries every unrounded validation score. The model has not been retrained, so the stored threshold and figures come from the old search. *Do:* retrain and re-measure before relying on the exact threshold.
+18. **Measured figures predate the threshold search fix.** The 0.747 threshold and every result in `results/` were produced when the threshold search rounded candidates to 3 decimals, which could skip the best threshold. The search now tries every unrounded validation score. The model has not been retrained. On validation images only, the fixed search picks 0.7474 instead of 0.747, with the same counts (140, 7, 4, 245), so the stored threshold and test figures are unchanged in effect. *Do:* nothing for this model; the next training run uses the fixed search.

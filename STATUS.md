@@ -10,7 +10,7 @@ Updated: 2026-11-23. Private staging repo: `ajayjetty/oj-teach-staging`. Nothing
 |---|---|---|
 | Dataset license on the repository's record | CC BY 4.0 | `tasks/image-check/DATASET_CARD.md` |
 | Files downloaded and hash-verified | 2,966 of 2,966 | `oj-teach fetch` |
-| Duplicate pairs across splits | 0 found by the hash check | `tasks/image-check/split.json` |
+| Duplicate pairs across splits | 0 at the 6-bit grouping rule; a looser check finds 23 pairs touching 4 test images | `tasks/image-check/split.json` |
 | Held-out test accuracy | 96.4% on 392 images (95% interval 94.1 to 97.9) | `tasks/image-check/results/evaluation.json` |
 | Pothole precision and recall | 95.1% and 95.1% (7 false alarms, 7 misses) | same |
 | Degraded test images | 94.4% accuracy, 90.3% recall | same |
@@ -25,8 +25,11 @@ Updated: 2026-11-23. Private staging repo: `ajayjetty/oj-teach-staging`. Nothing
 | Demo page in a real browser | answers, refuses a non-image, recovers, fits a 375 px width | checked on 2026-11-23 |
 | Test set opened | once, for this model | `tasks/image-check/results/test_set_runs.jsonl` |
 
+| Release review | 9 findings from 7 adversarial judges; 8 confirmed and fixed with tests, the ninth (leakage) reproduced and documented; 3 deliberate code breaks each fail a test | commits `21de872` and later |
+
 ## Not proven
 
+- **Zero leakage.** Some near-duplicates cross sets at a looser rule; see `KNOWN_ISSUES.md` item 10.
 - **Real-world accuracy.** The dataset leaks image source, and no outside test set has been run.
 - **Any comparison with a large model.** The step is built and labeled `NOT RUN`. No paid call was made, so accuracy, cost and speed against a large model are unknown.
 - **The right to sell a trained model.** Needs legal review.
