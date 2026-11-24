@@ -13,7 +13,7 @@ Each line says what happens, how often if known, and what to do.
 
 5. **It misses potholes.** On the held-out test it missed 7 of 144, and 14 of 144 on degraded images. *Do:* never use it as the only check for a safety matter.
 6. **False alarms.** It wrongly flagged 7 of 248 non-pothole test images.
-7. **Non-road photos are not refused.** The model always answers pothole or no pothole, even for a photo of a cat. How often it says pothole on such images is not measured.
+7. **Non-road photos are not refused.** The model always answers pothole or no pothole, even for a photo of a cat. How often it says pothole on such images is not measured. In one browser check, a blank grey image scored 0.677 against the 0.747 cutoff, so content-free images can land close to a "pothole" answer.
 8. **The score is not a calibrated probability.** The demo says so. The decision threshold, 0.747, was chosen on validation images to maximize F1.
 9. **One training seed.** Run-to-run variation has not been measured.
 10. **Near-duplicate detection is imperfect.** The perceptual hash can miss heavily cropped or rotated copies, so some leakage across sets is possible.

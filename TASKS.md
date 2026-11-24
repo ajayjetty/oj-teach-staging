@@ -17,6 +17,6 @@ A task is ticked only when its proof exists. Tasks marked OWNER need the owner. 
 - [x] **11.** Command line and local demo page. *Proof:* tests, and one real run of each.
 - [x] **12.** Dataset card with source, license, attribution and limits. *Proof:* `tasks/image-check/DATASET_CARD.md`.
 - [x] **13.** `KNOWN_ISSUES.md`, `MANUAL_TEST.md` and `STATUS.md`. *Proof:* the files, with figures matching the results files.
-- [ ] **14.** Free tests pass from a clean clone. *Proof:* recorded run.
+- [x] **14.** Free tests pass from a clean clone. *Proof:* 15 passed on 2026-11-23 from a fresh clone, with outside network denied and no key set.
 - [ ] **15.** OWNER: hand test with `MANUAL_TEST.md`. *Proof:* the owner's yes.
 - [ ] **16.** BLOCKED on task 15: tag `v0.1.0`. *Proof:* the tag exists.
