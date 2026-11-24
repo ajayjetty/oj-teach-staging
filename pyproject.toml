@@ -7,7 +7,7 @@ name = "oj-teach"
 version = "0.1.0.dev0"
 description = "Train, evaluate, export and serve a small one-job model."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.9,<3.13"
 license = { text = "MIT" }
 dependencies = [
   "numpy==2.0.2",

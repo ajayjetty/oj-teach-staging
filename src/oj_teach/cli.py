@@ -11,7 +11,17 @@ from .packs import resolve_task
 from .preprocess import BadImage
 from .task import Task
 
-DEFAULT_TASK = Path(__file__).resolve().parents[2] / "tasks" / "image-check"
+
+
+def default_task(here: Path = Path(__file__)) -> Path:
+    """The Image Check folder in the source tree, or under the current folder for a non-editable install."""
+    source = here.resolve().parents[2] / "tasks" / "image-check"
+    if (source / "task.json").is_file():
+        return source
+    return Path.cwd() / "tasks" / "image-check"
+
+
+DEFAULT_TASK = default_task()
 
 
 def show(value: Any) -> None:

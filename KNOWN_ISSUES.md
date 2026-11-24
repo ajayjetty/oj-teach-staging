@@ -27,3 +27,4 @@ Each line says what happens, how often if known, and what to do.
 15. **The demo server is for local use.** It binds to 127.0.0.1 and has no sign-in. Do not expose it to a network.
 16. **No CI is configured.** Tests were run by hand.
 17. **Quality standard level not claimed.** Level 1 and level 2 checks have not been run and recorded in an evidence file.
+18. **Measured figures predate the threshold search fix.** The 0.747 threshold and every result in `results/` were produced when the threshold search rounded candidates to 3 decimals, which could skip the best threshold. The search now tries every unrounded validation score. The model has not been retrained, so the stored threshold and figures come from the old search. *Do:* retrain and re-measure before relying on the exact threshold.

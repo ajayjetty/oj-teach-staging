@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import socket
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib import resources
 from typing import Any
@@ -10,6 +11,7 @@ from .predictor import Predictor
 from .preprocess import BadImage
 
 MAX_UPLOAD_BYTES = 15 * 1024 * 1024
+READ_TIMEOUT_SECONDS = 10
 
 
 def make_handler(predictor: Predictor) -> type[BaseHTTPRequestHandler]:
@@ -18,6 +20,7 @@ def make_handler(predictor: Predictor) -> type[BaseHTTPRequestHandler]:
     class Handler(BaseHTTPRequestHandler):
         server_version = "oj-teach"
         sys_version = ""
+        timeout = READ_TIMEOUT_SECONDS
 
         def send_body(self, status: int, body: bytes, content_type: str) -> None:
             self.send_response(status)
@@ -59,7 +62,12 @@ def make_handler(predictor: Predictor) -> type[BaseHTTPRequestHandler]:
                 self.send_json(413, {"error": "The image is larger than 15 MB."})
                 return
             try:
-                self.send_json(200, predictor.predict_bytes(self.rfile.read(length)))
+                data = self.rfile.read(length)
+            except socket.timeout:
+                self.send_json(408, {"error": "The upload did not arrive in time."})
+                return
+            try:
+                self.send_json(200, predictor.predict_bytes(data))
             except BadImage as error:
                 self.send_json(400, {"error": str(error)})
 

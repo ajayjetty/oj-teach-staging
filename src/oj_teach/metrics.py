@@ -49,7 +49,7 @@ def classification_report(labels: np.ndarray, scores: np.ndarray, threshold: flo
 
 def best_threshold(labels: np.ndarray, scores: np.ndarray) -> float:
     """The threshold with the highest F1. Call this on validation data only."""
-    candidates = np.unique(np.round(scores, 3))
+    candidates = np.unique(scores)
     best, best_f1 = 0.5, -1.0
     for candidate in candidates:
         f1 = classification_report(labels, scores, float(candidate))["f1"] or 0.0

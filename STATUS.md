@@ -17,7 +17,7 @@ Updated: 2026-11-23. Private staging repo: `ajayjetty/oj-teach-staging`. Nothing
 | Majority-class baseline | 63.3% | same |
 | File-metadata baseline, no pixels | 85.7% | same |
 | Excluded ambiguous images, never trained on | 98.2% on 219 images | same |
-| Model size | 39,457 parameters, 160,298 bytes | `tasks/image-check/model/model.json` |
+| Model size | 39,457 parameters, 160,298 bytes | parameters: `tasks/image-check/results/train.json`; bytes: `tasks/image-check/model/model.json` |
 | Training time | 357 seconds, CPU, 2 threads, low priority | `tasks/image-check/results/train.json` |
 | Inference | median 0.45 ms, p95 0.47 ms, one thread, excluding decoding | `evaluation.json` |
 | Exported model matches trained model | largest logit difference under 0.000001 | `model.json` |

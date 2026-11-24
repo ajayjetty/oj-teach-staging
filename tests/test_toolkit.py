@@ -216,3 +216,85 @@ def test_pack_task_resolves_without_core_change(tmp_path, monkeypatch):
     assert resolve_task("road-pack") == tmp_path
     with pytest.raises(ValueError, match="No task"):
         resolve_task("missing")
+
+
+def test_best_threshold_tries_unrounded_scores():
+    threshold = best_threshold(np.array([1, 1, 0, 0]), np.array([0.9996, 0.9997, 0.2, 0.1]))
+    assert threshold == pytest.approx(0.9996)
+
+
+def test_predictor_applies_stored_threshold(trained):
+    task, _ = trained
+    predictor = Predictor(task.model_dir)
+    assert predictor.predict_bytes(picture(500, True))["label"] == "pothole"
+    assert predictor.predict_bytes(picture(501, False))["label"] == "no_pothole"
+    result = predictor.predict_bytes(picture(502, True))
+    assert (result["label"] == "pothole") == (result["score"] >= predictor.info["threshold"])
+    predictor.info = dict(predictor.info, threshold=result["score"] + 1e-6)
+    assert predictor.predict_bytes(picture(502, True))["label"] == "no_pothole"
+
+
+def copy_task(task, tmp_path):
+    import shutil
+    shutil.copytree(task.root.parent.parent, tmp_path / "repo")
+    return Task.load(tmp_path / "repo" / "tasks" / task.name)
+
+
+def test_training_never_loads_test_rows(trained, tmp_path, monkeypatch):
+    import oj_teach.train as train_module
+    task = copy_task(trained[0], tmp_path)
+    test_rows = {row["sha256"] for row in read_json(task.split_path)["splits"]["test"]}
+    real = train_module.load_images
+    requested = set()
+    def spy(task, rows):
+        requested.update(row["sha256"] for row in rows)
+        return real(task, rows)
+    monkeypatch.setattr(train_module, "load_images", spy)
+    train(task, 1)
+    assert requested and not requested & test_rows
+
+
+def test_make_split_refuses_leaking_split(trained, tmp_path, monkeypatch):
+    task = copy_task(trained[0], tmp_path)
+    task.split_path.unlink()
+    monkeypatch.setattr("oj_teach.split.leakage_problems", lambda *args: ["near:train:test:a:b"])
+    with pytest.raises(RuntimeError, match="Leakage found"):
+        make_split(task)
+    assert not task.split_path.exists()
+
+
+def test_server_drops_slow_upload(trained, monkeypatch):
+    import socket
+    import time
+    monkeypatch.setattr("oj_teach.serve.READ_TIMEOUT_SECONDS", 1)
+    server = make_server(Predictor(trained[0].model_dir), 0)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        client = socket.create_connection(server.server_address, timeout=8)
+        client.sendall(b"POST /predict HTTP/1.1\r\nHost: x\r\nContent-Type: application/octet-stream\r\n"
+                       b"Content-Length: 1000\r\n\r\nabc")
+        start = time.monotonic()
+        reply = client.recv(1000)
+        assert time.monotonic() - start < 5
+        assert reply == b"" or b" 408 " in reply
+        client.close()
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
+def test_default_task_without_editable_install(tmp_path, monkeypatch):
+    from oj_teach import cli
+    (tmp_path / "tasks" / "image-check").mkdir(parents=True)
+    monkeypatch.chdir(tmp_path)
+    fake = tmp_path / "lib" / "python3.9" / "site-packages" / "oj_teach" / "cli.py"
+    assert cli.default_task(fake) == tmp_path / "tasks" / "image-check"
+    assert cli.main(["--task", str(tmp_path / "nowhere"), "serve"]) == 2
+
+
+def test_python_range_matches_pinned_wheels():
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    assert 'requires-python = ">=3.9,<3.13"' in (root / "pyproject.toml").read_text()
+    assert "3.9 to 3.12" in (root / "README.md").read_text()

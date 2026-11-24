@@ -30,4 +30,7 @@ def resolve_task(value: str) -> Path:
     packs = installed()
     if value in packs:
         return Path(packs[value].load()())
-    raise ValueError(f"No task folder or installed pack task named {value!r}.")
+    raise ValueError(
+        f"No task folder or installed pack task named {value!r}. Pass --task, or run from the repo folder "
+        "(an editable install, pip install -e ., finds Image Check from anywhere)."
+    )

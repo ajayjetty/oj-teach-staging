@@ -10,7 +10,7 @@ The steps: pick one task, choose an open dataset, record its rights, split it wi
 
 ## Quickstart
 
-Needs Python 3.9. The trained model is in the repo, so the demo needs no dataset download, key or GPU.
+Needs Python 3.9 to 3.12 (3.13 and newer have no wheels for the pinned numpy and onnxruntime). Use the editable install below; with a plain `pip install .`, run commands from the repo folder or pass `--task`. The trained model is in the repo, so the demo needs no dataset download, key or GPU.
 
 ```bash
 python3 -m venv .venv
