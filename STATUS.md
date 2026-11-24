@@ -1,0 +1,41 @@
+# STATUS
+
+Updated: 2026-11-23. Private staging repo: `ajayjetty/oj-teach-staging`. Nothing is published.
+
+**V1 gate: NOT PASSED.** All build work is done. It waits for the owner's hand test (`MANUAL_TEST.md`) and then the `v0.1.0` tag.
+
+## Proven, with measurements
+
+| Claim | Figure | Proof |
+|---|---|---|
+| Dataset license on the repository's record | CC BY 4.0 | `tasks/image-check/DATASET_CARD.md` |
+| Files downloaded and hash-verified | 2,966 of 2,966 | `oj-teach fetch` |
+| Duplicate pairs across splits | 0 found by the hash check | `tasks/image-check/split.json` |
+| Held-out test accuracy | 96.4% on 392 images (95% interval 94.1 to 97.9) | `tasks/image-check/results/evaluation.json` |
+| Pothole precision and recall | 95.1% and 95.1% (7 false alarms, 7 misses) | same |
+| Degraded test images | 94.4% accuracy, 90.3% recall | same |
+| Majority-class baseline | 63.3% | same |
+| File-metadata baseline, no pixels | 85.7% | same |
+| Excluded ambiguous images, never trained on | 98.2% on 219 images | same |
+| Model size | 39,457 parameters, 160,298 bytes | `tasks/image-check/model/model.json` |
+| Training time | 357 seconds, CPU, 2 threads, low priority | `tasks/image-check/results/train.json` |
+| Inference | median 0.45 ms, p95 0.47 ms, one thread, excluding decoding | `evaluation.json` |
+| Exported model matches trained model | largest logit difference under 0.000001 | `model.json` |
+| Test set opened | once, for this model | `tasks/image-check/results/test_set_runs.jsonl` |
+
+## Not proven
+
+- **Real-world accuracy.** The dataset leaks image source, and no outside test set has been run.
+- **Any comparison with a large model.** The step is built and labeled `NOT RUN`. No paid call was made, so accuracy, cost and speed against a large model are unknown.
+- **The right to sell a trained model.** Needs legal review.
+- **Behavior on non-road photos, other platforms, or across training seeds.**
+- **Any level of the quality standard.** No evidence file exists yet.
+
+## Owner list for V1
+
+1. Run the hand test in `MANUAL_TEST.md`.
+2. If it passes, approve the `v0.1.0` tag.
+
+## Next, after the V1 gate
+
+V2: an outside test set, and one large-model run inside a budget the owner approves.

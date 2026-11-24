@@ -1,0 +1,28 @@
+{
+  "name": "your-task",
+  "question": "Your one yes or no question?",
+  "positive_label": "yes_label",
+  "negative_label": "no_label",
+  "dataset": {
+    "title": "",
+    "mendeley_id": "",
+    "version": 1,
+    "doi": "",
+    "license": "",
+    "license_url": "",
+    "rights": {
+      "commercial_use": "",
+      "resale_of_trained_model": "",
+      "attribution": "",
+      "checked_on": "",
+      "basis": ""
+    },
+    "positive_folder_id": "",
+    "negative_folder_id": "",
+    "positive_files": 0,
+    "negative_files": 0
+  },
+  "image_size": 128,
+  "split": { "seed": 1, "validation_fraction": 0.15, "test_fraction": 0.15, "near_duplicate_bits": 6 },
+  "train": { "seed": 1, "epochs": 30, "batch_size": 32, "learning_rate": 0.002, "weight_decay": 0.0001, "threads": 2 }
+}

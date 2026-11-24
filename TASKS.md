@@ -6,17 +6,17 @@ A task is ticked only when its proof exists. Tasks marked OWNER need the owner. 
 
 - [x] **1.** Choose a narrow task and a dataset with a permissive license, checked on the repository's own record. *Proof:* `tasks/image-check/task.json`, and `manifest_from_record` refuses a changed license (test).
 - [x] **2.** Pin every dataset file by SHA-256. *Proof:* `tasks/image-check/manifest.json`, 2,966 files.
-- [ ] **3.** Download and verify every file; list every failure. *Proof:* `oj-teach fetch` report.
-- [ ] **4.** Split with whole near-duplicate groups and a leakage check that refuses to save a leaking split. *Proof:* `tasks/image-check/split.json` and tests.
-- [ ] **5.** Train a small model from scratch on CPU at low priority. *Proof:* `tasks/image-check/results/train.json`.
-- [ ] **6.** Choose the decision threshold on validation images only. *Proof:* `train.py` and `train.json`.
-- [ ] **7.** Export to ONNX and check it agrees with the trained model. *Proof:* `tasks/image-check/model/model.json`.
-- [ ] **8.** Evaluate the exported model on held-out images. *Proof:* `tasks/image-check/results/evaluation.json`.
-- [ ] **9.** Measure two shortcut checks: a file-metadata baseline and degraded test images. *Proof:* same file.
+- [x] **3.** Download and verify every file; list every failure. *Proof:* `oj-teach fetch` report.
+- [x] **4.** Split with whole near-duplicate groups and a leakage check that refuses to save a leaking split. *Proof:* `tasks/image-check/split.json` and tests.
+- [x] **5.** Train a small model from scratch on CPU at low priority. *Proof:* `tasks/image-check/results/train.json`.
+- [x] **6.** Choose the decision threshold on validation images only. *Proof:* `train.py` and `train.json`.
+- [x] **7.** Export to ONNX and check it agrees with the trained model. *Proof:* `tasks/image-check/model/model.json`.
+- [x] **8.** Evaluate the exported model on held-out images. *Proof:* `tasks/image-check/results/evaluation.json`.
+- [x] **9.** Measure two shortcut checks: a file-metadata baseline and degraded test images. *Proof:* same file.
 - [x] **10.** Build the large-model comparison as a labeled, unrun step. *Proof:* `oj-teach compare` prints `NOT RUN`; tests use a stand-in transport.
-- [ ] **11.** Command line and local demo page. *Proof:* tests, and one real run of each.
-- [ ] **12.** Dataset card with source, license, attribution and limits. *Proof:* `tasks/image-check/DATASET_CARD.md`.
-- [ ] **13.** `KNOWN_ISSUES.md`, `MANUAL_TEST.md` and `STATUS.md`. *Proof:* the files, with figures matching the results files.
+- [x] **11.** Command line and local demo page. *Proof:* tests, and one real run of each.
+- [x] **12.** Dataset card with source, license, attribution and limits. *Proof:* `tasks/image-check/DATASET_CARD.md`.
+- [x] **13.** `KNOWN_ISSUES.md`, `MANUAL_TEST.md` and `STATUS.md`. *Proof:* the files, with figures matching the results files.
 - [ ] **14.** Free tests pass from a clean clone. *Proof:* recorded run.
 - [ ] **15.** OWNER: hand test with `MANUAL_TEST.md`. *Proof:* the owner's yes.
 - [ ] **16.** BLOCKED on task 15: tag `v0.1.0`. *Proof:* the tag exists.

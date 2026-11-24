@@ -1,0 +1,13 @@
+{
+ "image_size": 128,
+ "labels": [
+  "no_pothole",
+  "pothole"
+ ],
+ "max_logit_difference_from_pytorch": 8.344650268554688e-07,
+ "onnx_bytes": 160298,
+ "onnx_sha256": "94ebcb4fe013562e4851b48fc484b67ea3bb51cd3056bcf8eea906868fcc9112",
+ "question": "Does this photo show a pothole?",
+ "task": "image-check",
+ "threshold": 0.746999979019165
+}

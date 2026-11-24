@@ -1,0 +1,29 @@
+# Known issues
+
+Each line says what happens, how often if known, and what to do.
+
+## High
+
+1. **The dataset leaks image source.** File size and dimensions alone reach 85.7% accuracy on the test set. The model trains with quality-equalizing augmentation and drops to 94.4% on degraded images, but how much it relies on source is unknown. *Do:* do not read 96.4% as real-world accuracy. V2 adds an outside test set.
+2. **No outside test set.** Every figure comes from one dataset. Accuracy on other roads, cameras, night scenes and weather is unknown. *Do:* try your own photos using `MANUAL_TEST.md`.
+3. **The large-model comparison has not been run.** The code path is tested only with a stand-in. Accuracy, cost and speed against a large model are unknown. *Do:* treat any "cheaper" or "as good" claim as unproven.
+4. **Rights to sell a trained model are unconfirmed.** Per-image sources are not published and the license record warns about third-party content. *Do:* get legal review before selling a model trained on this dataset.
+
+## Medium
+
+5. **It misses potholes.** On the held-out test it missed 7 of 144, and 14 of 144 on degraded images. *Do:* never use it as the only check for a safety matter.
+6. **False alarms.** It wrongly flagged 7 of 248 non-pothole test images.
+7. **Non-road photos are not refused.** The model always answers pothole or no pothole, even for a photo of a cat. How often it says pothole on such images is not measured.
+8. **The score is not a calibrated probability.** The demo says so. The decision threshold, 0.747, was chosen on validation images to maximize F1.
+9. **One training seed.** Run-to-run variation has not been measured.
+10. **Near-duplicate detection is imperfect.** The perceptual hash can miss heavily cropped or rotated copies, so some leakage across sets is possible.
+11. **Latency excludes decoding.** The 0.45 ms median covers model inference only, on one machine. Decoding a large photo takes longer and was not measured.
+
+## Low
+
+12. **Tested on Python 3.9 on Apple silicon only.** Other platforms are unverified.
+13. **Numeric warnings during evaluation.** NumPy can print divide or overflow warnings from the metadata baseline on macOS. The baseline's results were produced with these warnings present.
+14. **The dataset listing API caps folder listings at 1,000 files.** `oj-teach manifest` uses the latest-version record and refuses to continue if the version or file counts change.
+15. **The demo server is for local use.** It binds to 127.0.0.1 and has no sign-in. Do not expose it to a network.
+16. **No CI is configured.** Tests were run by hand.
+17. **Quality standard level not claimed.** Level 1 and level 2 checks have not been run and recorded in an evidence file.

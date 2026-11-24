@@ -74,7 +74,13 @@ def evaluate(task: Task) -> dict[str, Any]:
         timings.append((time.perf_counter() - started) * 1000)
 
     majority = int(np.mean(labels) >= 0.5)
+    excluded_rows = split.get("excluded_rows", [])
+    excluded_report = None
+    if excluded_rows:
+        excluded_images, excluded_labels = load_images(task, excluded_rows)
+        excluded_report = classification_report(excluded_labels, score_all(predictor, excluded_images), threshold)
     result = {
+        "excluded_ambiguous_images_never_trained_on": excluded_report,
         "measured_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "onnx_sha256": predictor.info["onnx_sha256"],
         "onnx_bytes": predictor.info["onnx_bytes"],

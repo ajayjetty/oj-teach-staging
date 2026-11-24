@@ -143,6 +143,7 @@ def make_split(task: Task) -> dict[str, Any]:
             1 for count in np.unique(groups, return_counts=True)[1] if count > 1
         ),
         "leakage_pairs_found": 0,
+        "excluded_rows": sorted((row(i) for i in excluded), key=lambda r: r["sha256"]),
         "splits": {name: sorted((row(i) for i in split[name]), key=lambda r: r["sha256"]) for name in SPLITS},
     }
     write_json(task.split_path, value)

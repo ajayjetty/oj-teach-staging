@@ -60,7 +60,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1 if report["failed"] else 0
     elif args.command == "split":
         from .split import make_split
-        show({key: value for key, value in make_split(task).items() if key != "splits"})
+        show({key: value for key, value in make_split(task).items() if key not in ("splits", "excluded_rows")})
     elif args.command == "train":
         from .train import train
         show({key: value for key, value in train(task, args.epochs).items() if key != "history"})
