@@ -17,6 +17,10 @@ python3 -m venv .venv
 ```
 
 ```bash
+.venv/bin/python -m pip install --upgrade pip
+```
+
+```bash
 .venv/bin/pip install -e ".[train,test]"
 ```
 

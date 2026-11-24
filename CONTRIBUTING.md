@@ -1,6 +1,6 @@
 # Contributing
 
-1. Install with `pip install -e ".[train,test]"` and run `python -m pytest -q`. Tests need no network, key or real dataset.
+1. Upgrade pip, then install with `pip install -e ".[train,test]"` and run `python -m pytest -q`. Tests need no network, key or real dataset.
 2. Add a test that fails without your change.
 3. Report only measured numbers, with the command that produced them.
 4. Do not commit dataset images, keys or real personal data.
