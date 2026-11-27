@@ -1,8 +1,8 @@
 # STATUS
 
-Updated: 2026-11-23. Private staging repo: `ajayjetty/oj-teach-staging`. Nothing is published.
+Updated: 2026-11-27. Private staging repo: `ajayjetty/oj-teach-staging`. Nothing is published.
 
-**V1 gate: NOT PASSED.** All build work is done. It waits for the owner's hand test (`MANUAL_TEST.md`) and then the `v0.1.0` tag.
+**V1 gate: NOT PASSED.** All build work is done. It waits for the owner's hand test (`HAND-TEST.md`, 5 cases, about 15 minutes; the longer `MANUAL_TEST.md` is optional) and then the `v0.1.0` tag.
 
 ## Proven, with measurements
 
@@ -44,3 +44,11 @@ Updated: 2026-11-23. Private staging repo: `ajayjetty/oj-teach-staging`. Nothing
 ## Next, after the V1 gate
 
 V2: an outside test set, and one large-model run inside a budget the owner approves.
+
+## Picking this up from another account
+
+- Clone `ajayjetty/oj-teach-staging`, then follow the README quickstart. The trained model is in the repo.
+- Dataset images are not in git. Run `oj-teach fetch` to download them (about 2 GB), then `oj-teach split`, which reproduces the committed split.
+- Do not run `oj-teach evaluate` again for this model. The test set has been opened once, and that run is logged in `tasks/image-check/results/test_set_runs.jsonl`.
+- Rule: commit and push after every step. Nothing goes public without the owner's yes.
+- Last commit before this note: `65fd919`. Next work after the V1 gate is V2 in `VERSIONS.md`.
