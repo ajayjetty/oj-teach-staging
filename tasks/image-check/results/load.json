@@ -1,0 +1,18 @@
+{
+ "bytes": 612357,
+ "clients_1": {
+  "failed": 0,
+  "median_ms": 10.237853500000003,
+  "p95_ms": 10.510814299999826,
+  "requests_per_second": 97.54833391669513
+ },
+ "clients_2": {
+  "failed": 0,
+  "median_ms": 12.065374999999934,
+  "p95_ms": 12.777367299999964,
+  "requests_per_second": 168.96451365043185
+ },
+ "image": "generated 1600x1200 JPEG",
+ "platform": "macOS-26.5.1-arm64-arm-64bit",
+ "requests_each": 100
+}

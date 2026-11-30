@@ -1,6 +1,6 @@
 # STATUS
 
-Updated: 2026-11-27. Private staging repo: `ajayjetty/oj-teach-staging`. Nothing is published.
+Updated: 2026-11-29. **This file is on branch `v2-work`; the hand-test build is `main` at `6119672` and is unchanged.** Private staging repo: `ajayjetty/oj-teach-staging`. Nothing is published.
 
 **V1 gate: NOT PASSED.** All build work is done. It waits for the owner's hand test (`HAND-TEST.md`, 5 cases, about 15 minutes; the longer `MANUAL_TEST.md` is optional) and then the `v0.1.0` tag.
 
@@ -27,6 +27,20 @@ Updated: 2026-11-27. Private staging repo: `ajayjetty/oj-teach-staging`. Nothing
 
 | Release review | 9 findings from 7 adversarial judges; 8 confirmed and fixed (7 with a test or as a test; the eighth was a citation in this file), the ninth (leakage) reproduced and documented but not fixed; 3 deliberate code breaks each fail a test | commits `21de872` and later |
 
+## Early work on `v2-work` (no later gate is claimed)
+
+| Claim | Figure | Proof |
+|---|---|---|
+| Cross-validation, strict duplicate rule | 95.0% on 2,224 images (folds 93.9% to 96.6%), 0 test images used, one seed | `results/crossval-strict.json` |
+| Cross-validation, standard rule | 95.3% (folds 94.1% to 96.2%) | `results/crossval-standard.json` |
+| Metadata-only, same folds | 87.4% strict, 87.5% standard | same |
+| Model accuracy where metadata is wrong | 90.4% of 280 strict, 89.2% of 279 standard | same |
+| Generated 12-megapixel image, with decoding | median 57 ms JPEG, 241 ms PNG | `results/latency-large.json` |
+| Local server, generated 1600x1200 JPEG | 97.5 requests/s with 1 client, 169.0 with 2; 0 of 200 failed | `results/load.json` |
+| Free tests on this branch | 32 passed on 2026-11-29 | pytest |
+
+Results are under `tasks/image-check/`. Timings were taken on a shared laptop at low priority, with other work running. Drift, outside scoring, the decision rule and folder import are tested on generated images only.
+
 ## Not proven
 
 - **Zero leakage.** Some near-duplicates cross sets at a looser rule; see `KNOWN_ISSUES.md` item 10.
@@ -43,7 +57,17 @@ Updated: 2026-11-27. Private staging repo: `ajayjetty/oj-teach-staging`. Nothing
 
 ## Next, after the V1 gate
 
-V2: an outside test set, and one large-model run inside a budget the owner approves.
+No free item large enough to continue is left without a decision. Proposed, in order:
+
+1. OWNER: hand test V1 (`HAND-TEST.md` on `main`).
+2. OWNER yes to download: Bandung Pothole Image Dataset (50 images, CC BY 4.0) as the first outside test. Too small to settle accuracy; a larger set is still wanted.
+3. OWNER yes and budget: one large-model run on the 392 test images. `compare` with no flags shows what would be sent.
+4. OWNER yes to download: the garbage folders of the same dataset, to measure answers on non-pothole scenes.
+5. OWNER choice and download: a second worked example through the template.
+6. OWNER decision: CI and container (Docker is not installed here).
+7. A person other than the builder follows the guide.
+8. Free, optional: several training seeds, and score calibration from validation images.
+9. After V1 passes: review and merge `v2-work`. Also fix the old test count (`15 passed`, should be `22 passed`) in `main`'s `MANUAL_TEST.md`; left alone to keep the hand-test build fixed.
 
 ## Picking this up from another account
 
@@ -51,4 +75,4 @@ V2: an outside test set, and one large-model run inside a budget the owner appro
 - Dataset images are not in git. Run `oj-teach fetch` to download them (about 2 GB), then `oj-teach split`, which reproduces the committed split.
 - Do not run `oj-teach evaluate` again for this model. The test set has been opened once, and that run is logged in `tasks/image-check/results/test_set_runs.jsonl`.
 - Rule: commit and push after every step. Nothing goes public without the owner's yes.
-- Last commit before this note: `65fd919`. Next work after the V1 gate is V2 in `VERSIONS.md`.
+- Work continues on branch `v2-work` (`git switch v2-work`), not `main`. Next work after the V1 gate is V2 in `VERSIONS.md`.

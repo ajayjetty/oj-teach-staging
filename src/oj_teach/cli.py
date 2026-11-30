@@ -58,6 +58,8 @@ def parser() -> argparse.ArgumentParser:
     decide.add_argument("--min-images", type=int, required=True)
     folder = commands.add_parser("import-folder", help="use a local folder as the dataset")
     folder.add_argument("folder")
+    drifted = commands.add_parser("drift", help="compare new unlabeled photos with the validation images")
+    drifted.add_argument("folder")
     predict = commands.add_parser("predict", help="check one image")
     predict.add_argument("image")
     serve = commands.add_parser("serve", help="start the local demo page")
@@ -105,6 +107,13 @@ def main(argv: list[str] | None = None) -> int:
     elif args.command == "crossval":
         from .crossval import cross_validate
         show(cross_validate(task, args.folds, args.rule, args.epochs))
+    elif args.command == "drift":
+        from .drift import drift
+        try:
+            show(drift(task, Path(args.folder)))
+        except ValueError as error:
+            print(error, file=sys.stderr)
+            return 2
     elif args.command in ("outside", "decide", "import-folder"):
         from .folder import import_folder
         from .outside import decide, evaluate_outside

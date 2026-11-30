@@ -20,3 +20,11 @@ A task is ticked only when its proof exists. Tasks marked OWNER need the owner. 
 - [x] **14.** Free tests pass from a clean clone. *Proof:* 15 passed on 2026-11-23 from a fresh clone, with outside network denied and no key set.
 - [ ] **15.** OWNER: hand test with `MANUAL_TEST.md`. *Proof:* the owner's yes.
 - [ ] **16.** BLOCKED on task 15: tag `v0.1.0`. *Proof:* the tag exists.
+
+## Early V2 to V4 work on branch `v2-work`
+
+Built before the V1 gate passed. None of it counts toward a later gate until re-verified after V1.
+
+- Built and measured: grouped cross-validation, large-image latency, local load (one machine, at most two clients).
+- Built, tested on generated images only: outside-photo scoring, decision rule, folder datasets, drift check.
+- Written: `docs/DECIDE.md`, guide updates, `THIRD_PARTY_NOTICES.md` (direct dependencies only).

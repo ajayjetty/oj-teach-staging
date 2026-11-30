@@ -1,5 +1,11 @@
 # Changelog
 
+## Branch `v2-work` (not merged)
+
+- Commands: `crossval`, `outside`, `decide`, `import-folder` and `drift`.
+- Cross-validation, large-image latency and local load measured.
+- Third-party notices for direct dependencies.
+
 ## Unreleased (V1, not tagged)
 
 - Toolkit: pin, fetch, split, train, export, evaluate, compare, predict and serve.

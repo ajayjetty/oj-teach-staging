@@ -10,3 +10,4 @@
 8. **Test on outside images** that came from somewhere else.
 9. **Compare with a large model** only with your own key, prices and budget. `compare` with no flags shows what would be sent and calls nothing.
 10. **Decide.** Keeping the large model is a valid result.
+11. **Watch for drift.** `oj-teach drift <folder>` compares at least 30 new unlabeled photos with your validation images. It reports difference, not accuracy; no drift does not mean the answers are right.
