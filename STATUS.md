@@ -1,6 +1,6 @@
 # STATUS
 
-Updated: 2026-11-29. **This file is on branch `v2-work`; the hand-test build is `main` at `6119672` and is unchanged.** Private staging repo: `ajayjetty/oj-teach-staging`. Nothing is published.
+Updated: 2026-11-30. **This file is on branch `v2-work`; the hand-test build is `main` at `6119672` and is unchanged.** Private staging repo: `ajayjetty/oj-teach-staging`. Nothing is published.
 
 **V1 gate: NOT PASSED.** All build work is done. It waits for the owner's hand test (`HAND-TEST.md`, 5 cases, about 15 minutes; the longer `MANUAL_TEST.md` is optional) and then the `v0.1.0` tag.
 
@@ -64,7 +64,7 @@ No roadmap item is left that is free and needs no decision. Item 8 is extra work
 3. OWNER yes and budget: one large-model run on the 392 test images. `compare` with no flags shows what would be sent.
 4. OWNER yes to download: the garbage folders of the same dataset, to measure answers on non-pothole scenes.
 5. OWNER choice and download: a second worked example through the template.
-6. OWNER decision: CI and container (Docker is not installed here).
+6. OWNER decision: container (Docker is not installed here).
 7. A person other than the builder follows the guide.
 8. Free, optional: several training seeds, and score calibration from validation images.
 9. After V1 passes: review and merge `v2-work`. Also fix the old test count (`15 passed`, should be `22 passed`) in `main`'s `MANUAL_TEST.md`; left alone to keep the hand-test build fixed.
@@ -74,5 +74,6 @@ No roadmap item is left that is free and needs no decision. Item 8 is extra work
 - Clone `ajayjetty/oj-teach-staging`, then follow the README quickstart. The trained model is in the repo.
 - Dataset images are not in git. Run `oj-teach fetch` to download them (about 2 GB), then `oj-teach split`, which reproduces the committed split.
 - Do not run `oj-teach evaluate` again for this model. The test set has been opened once, and that run is logged in `tasks/image-check/results/test_set_runs.jsonl`.
+- Rule (owner, 2026-11-30, permanent): no GitHub Actions. Trigger no workflow, add no workflow file, never turn Actions on, never wait for or cite CI. Run checks on the laptop, one heavy job at a time, 3 cores, nice 19, 4 GB, and report the command and result.
 - Rule: commit and push after every step. Nothing goes public without the owner's yes.
 - Work continues on branch `v2-work` (`git switch v2-work`), not `main`. Next work after the V1 gate is V2 in `VERSIONS.md`.
