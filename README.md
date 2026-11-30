@@ -49,6 +49,19 @@ Exported model, 392 held-out images the model never trained on. Full figures are
 
 The model has 39,457 parameters and is 160,298 bytes. Inference took a median of 0.45 ms per image on one Apple silicon CPU thread, excluding image decoding and resizing.
 
+### Cross-validation (branch `v2-work`)
+
+Five folds over the 2,224 training and validation images, 0 test images, one seed. Each fold is scored once by a model that did not train on it, with its stopping epoch and threshold chosen on a different fold.
+
+| Duplicate rule | Accuracy | Range across folds | Pothole recall | Pothole precision | Metadata only |
+|---|---|---|---|---|---|
+| Strict | 95.0% (94.0 to 95.8) | 93.9% to 96.6% | 92.9% | 93.5% | 87.4% |
+| Standard | 95.3% (94.4 to 96.2) | 94.1% to 96.2% | 92.2% | 95.0% | 87.5% |
+
+On images the metadata baseline gets wrong, the image model is right on 90.4% of 280 (strict) and 89.2% of 279 (standard). So it uses more than file size and dimensions, but visual differences between sources may still help it. The two rows use different folds, so their small difference does not measure leakage. The intervals treat images as independent, which near-duplicates are not.
+
+A generated 12-megapixel image took a median of 57 ms as JPEG and 241 ms as PNG, including decoding, on the same machine ([latency-large.json](tasks/image-check/results/latency-large.json)).
+
 **The comparison with a large model has not been run.** There is no measured claim here that the small model is cheaper, faster or as accurate as a large one.
 
 ## Reproduce

@@ -1,0 +1,19 @@
+{
+ "JPEG": {
+  "bytes": 3237150,
+  "median_ms": 56.9467495,
+  "p95_ms": 59.09356860000002
+ },
+ "PNG": {
+  "bytes": 20196600,
+  "median_ms": 241.0150419999999,
+  "p95_ms": 256.1151043500001
+ },
+ "note": "generated image, not a photo; includes decode, resize and inference; one machine",
+ "pixels": [
+  4000,
+  3000
+ ],
+ "platform": "macOS-26.5.1-arm64-arm-64bit",
+ "runs": 30
+}
