@@ -14,7 +14,7 @@ cd ~/Desktop/"Claude Projects"/OJ-Teach
 .venv/bin/python -m pytest -q
 ```
 
-**Expected:** the last line starts with `29 passed`. Pass / Fail: ____
+**Expected:** the last line starts with `32 passed`. Pass / Fail: ____
 
 ## Case 2. Two known images on the demo page (about 4 minutes)
 

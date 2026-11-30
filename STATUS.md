@@ -57,7 +57,7 @@ Results are under `tasks/image-check/`. Timings were taken on a shared laptop at
 
 ## Next, after the V1 gate
 
-No free item large enough to continue is left without a decision. Proposed, in order:
+No roadmap item is left that is free and needs no decision. Item 8 is extra work beyond the roadmap. Proposed, in order:
 
 1. OWNER: hand test V1 (`HAND-TEST.md` on `main`).
 2. OWNER yes to download: Bandung Pothole Image Dataset (50 images, CC BY 4.0) as the first outside test. Too small to settle accuracy; a larger set is still wanted.

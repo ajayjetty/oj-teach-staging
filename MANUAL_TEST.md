@@ -23,7 +23,7 @@ python3 -m venv .venv
 ```
 
 - [ ] Install finishes without an error.
-- [ ] The tests end with `29 passed`.
+- [ ] The tests end with `32 passed`.
 
 ## 2. Demo page
 
