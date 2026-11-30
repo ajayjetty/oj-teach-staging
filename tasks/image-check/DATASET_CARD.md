@@ -41,7 +41,7 @@ All 2,966 files are pinned by SHA-256 in `manifest.json`. All 2,966 downloaded a
 - 131 exact duplicate files were removed, leaving 2,835 unique images.
 - Images within 6 of 64 bits on a perceptual hash are kept in one group, and a group goes to one set. There were 64 groups of more than one image.
 - A group holding both labels is excluded from all three sets. The excluded images were scored separately: 98.2% accuracy on 219 images, with 22 of 23 potholes found.
-- At the grouping rule (6 bits), the check found zero exact or near-duplicate pairs across sets. That is not zero leakage: measured on 2026-11-24 with a looser second check (perceptual hash within 10 bits and 8 by 8 thumbnail correlation of 0.98 or more): 23 cross-set pairs, touching 4 of the 392 test images. A reviewer visually confirmed some looser pairs as frames of the same drive. No pair had mismatched labels. The split was not redone, because a new split needs a test set that has never been opened.
+- At the grouping rule (6 bits), the check found zero exact or near-duplicate pairs across sets. That is not zero leakage: measured on 2026-11-24 with a looser second check (perceptual hash within 10 bits and 8 by 8 thumbnail correlation of 0.98 or more): 23 cross-set pairs, touching 4 of the 392 test images. An automated reviewer looked at some pairs and judged them frames of the same drive; no person has checked. The split was not redone, because a new split needs a test set that has never been opened.
 
 ## Known bias
 

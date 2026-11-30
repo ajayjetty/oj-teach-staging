@@ -20,6 +20,9 @@ A **task** is a folder holding `task.json`. Everything specific to a job lives t
 | `src/oj_teach/export.py` | ONNX export, checked against the trained model |
 | `src/oj_teach/predictor.py` | Runs the exported model, with no PyTorch |
 | `src/oj_teach/evaluate.py` | Held-out metrics, baselines and the degraded-image check |
+| `src/oj_teach/crossval.py` | Grouped cross-validation, never reads test images |
+| `src/oj_teach/outside.py` | Outside photos and the decision rule |
+| `src/oj_teach/folder.py` | Local folders as a dataset |
 | `src/oj_teach/metrics.py` | Metric calculations |
 | `src/oj_teach/compare.py` | The only place a hosted model is called |
 | `src/oj_teach/serve.py` | Local JSON endpoint and demo page |

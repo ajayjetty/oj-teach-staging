@@ -16,13 +16,13 @@ Each line says what happens, how often if known, and what to do.
 7. **Non-road photos are not refused.** The model always answers pothole or no pothole, even for a photo of a cat. How often it says pothole on such images is not measured. In one browser check, a blank grey image scored 0.677 against the 0.747 cutoff, so content-free images can land close to a "pothole" answer.
 8. **The score is not a calibrated probability.** The demo says so. The decision threshold, 0.747, was chosen on validation images to maximize F1.
 9. **One training seed.** Run-to-run variation has not been measured.
-10. **Some near-duplicates cross sets.** Zero pairs at the 6-bit grouping rule, but a looser check found 23 cross-set pairs touching 4 of 392 test images, including frames from the same drive. The effect on test figures is unmeasured and likely small. *Do:* V2 groups by drive or source, with a looser rule, on a fresh test set.
+10. **Some near-duplicates cross sets.** Zero pairs at the 6-bit grouping rule, but a looser check found 23 cross-set pairs touching 4 of 392 test images, some judged by an automated reviewer to be frames from the same drive. The effect on test figures is unmeasured and likely small. *Do:* V2 groups by drive or source, with a looser rule, on a fresh test set.
 11. **Latency excludes decoding.** The 0.45 ms median covers model inference only, on one machine. Decoding a large photo takes longer and was not measured.
 
 ## Low
 
 12. **Tested on Python 3.9 on Apple silicon only.** Other platforms are unverified.
-13. **Numeric warnings during evaluation.** NumPy can print divide or overflow warnings from the metadata baseline on macOS. The baseline's results were produced with these warnings present.
+13. **Numeric warnings during evaluation.** NumPy can print divide or overflow warnings from the metadata baseline on macOS. The published baseline was produced with these warnings present. On `v2-work` the calculation no longer raises them.
 14. **The dataset listing API caps folder listings at 1,000 files.** `oj-teach manifest` uses the latest-version record and refuses to continue if the version or file counts change.
 15. **The demo server is for local use.** It binds to 127.0.0.1 and has no sign-in. Do not expose it to a network.
 16. **No CI is configured.** Tests were run by hand.

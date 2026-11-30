@@ -23,9 +23,9 @@ Updated: 2026-11-27. Private staging repo: `ajayjetty/oj-teach-staging`. Nothing
 | Exported model matches trained model | largest logit difference under 0.000001 | `model.json` |
 | Free tests from a clean clone | 15 passed, outside network denied, no key | run on 2026-11-23 |
 | Demo page in a real browser | answers, refuses a non-image, recovers, fits a 375 px width | checked on 2026-11-23 |
-| Test set opened | once, for this model | `tasks/image-check/results/test_set_runs.jsonl` |
+| Test set measured as a whole | once, for this model. Single test images were also scored to pick the two `HAND-TEST.md` examples and to check the CLI and server, and test images were compared for near-duplicates. None of this changed the model | `tasks/image-check/results/test_set_runs.jsonl` |
 
-| Release review | 9 findings from 7 adversarial judges; 8 confirmed and fixed with tests, the ninth (leakage) reproduced and documented; 3 deliberate code breaks each fail a test | commits `21de872` and later |
+| Release review | 9 findings from 7 adversarial judges; 8 confirmed and fixed (7 with a test or as a test; the eighth was a citation in this file), the ninth (leakage) reproduced and documented but not fixed; 3 deliberate code breaks each fail a test | commits `21de872` and later |
 
 ## Not proven
 
