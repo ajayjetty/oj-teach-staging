@@ -45,6 +45,19 @@ def parser() -> argparse.ArgumentParser:
     compare.add_argument("--input-price", type=float, help="dollars per million input tokens")
     compare.add_argument("--output-price", type=float, help="dollars per million output tokens")
     compare.add_argument("--limit", type=int)
+    cross = commands.add_parser("crossval", help="grouped cross-validation, never reads test images")
+    cross.add_argument("--folds", type=int, default=5)
+    cross.add_argument("--rule", choices=["standard", "strict"], default="strict")
+    cross.add_argument("--epochs", type=int)
+    outside = commands.add_parser("outside", help="score your own labeled photos")
+    outside.add_argument("folder")
+    outside.add_argument("--source", required=True, help="where the photos came from")
+    decide = commands.add_parser("decide", help="apply your limits to the recorded evidence")
+    decide.add_argument("--min-recall", type=float, required=True)
+    decide.add_argument("--max-accuracy-loss", type=float, required=True)
+    decide.add_argument("--min-images", type=int, required=True)
+    folder = commands.add_parser("import-folder", help="use a local folder as the dataset")
+    folder.add_argument("folder")
     predict = commands.add_parser("predict", help="check one image")
     predict.add_argument("image")
     serve = commands.add_parser("serve", help="start the local demo page")
@@ -89,6 +102,24 @@ def main(argv: list[str] | None = None) -> int:
             print("A paid run needs --model, --input-price and --output-price.", file=sys.stderr)
             return 2
         show(compare.run(task, args.model, args.input_price, args.output_price, args.limit))
+    elif args.command == "crossval":
+        from .crossval import cross_validate
+        show(cross_validate(task, args.folds, args.rule, args.epochs))
+    elif args.command in ("outside", "decide", "import-folder"):
+        from .folder import import_folder
+        from .outside import decide, evaluate_outside
+        try:
+            if args.command == "outside":
+                show(evaluate_outside(task, Path(args.folder), args.source))
+            elif args.command == "decide":
+                show(decide(task, args.min_recall, args.max_accuracy_loss, args.min_images))
+            else:
+                report = import_folder(task, Path(args.folder))
+                show({"total": report["total"], "ok": report["ok"], "failed": report["failed"]})
+                return 1 if report["failed"] else 0
+        except ValueError as error:
+            print(error, file=sys.stderr)
+            return 2
     elif args.command == "predict":
         from .predictor import Predictor
         try:

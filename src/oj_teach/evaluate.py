@@ -33,8 +33,8 @@ def fit_logistic(x: np.ndarray, y: np.ndarray, steps: int = 2000, rate: float = 
     design = np.hstack([x, np.ones((len(x), 1))])
     weights = np.zeros(design.shape[1])
     for _ in range(steps):
-        p = 1 / (1 + np.exp(-design @ weights))
-        weights -= rate * design.T @ (p - y) / len(y)
+        p = 1 / (1 + np.exp(-np.einsum("ij,j->i", design, weights)))
+        weights -= rate * np.einsum("ij,i->j", design, p - y) / len(y)
     return weights
 
 
@@ -49,7 +49,7 @@ def metadata_baseline(task: Task, split: dict[str, Any]) -> dict[str, Any]:
     test_y = np.array([r["label"] == positive for r in test], dtype=np.int64)
     weights = fit_logistic((train_x - mean) / std, train_y)
     design = np.hstack([(test_x - mean) / std, np.ones((len(test_x), 1))])
-    return classification_report(test_y, 1 / (1 + np.exp(-design @ weights)), 0.5)
+    return classification_report(test_y, 1 / (1 + np.exp(-np.einsum("ij,j->i", design, weights))), 0.5)
 
 
 def score_all(predictor: Predictor, images: np.ndarray) -> np.ndarray:

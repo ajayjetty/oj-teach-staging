@@ -92,16 +92,15 @@ def predict_scores(model: nn.Module, images: np.ndarray, batch_size: int = 64) -
     return np.concatenate(scores)
 
 
-def train(task: Task, epochs: int | None = None) -> dict[str, Any]:
+def fit(
+    task: Task, train_x: np.ndarray, train_y: np.ndarray, val_x: np.ndarray, val_y: np.ndarray,
+    epochs: int | None, seed: int,
+) -> tuple[SmallNet, float, dict[str, Any]]:
     """Train, keep the best validation epoch, pick the threshold on validation only."""
-    task.require_rights()
     settings = task.config["train"]
     torch.set_num_threads(int(settings["threads"]))
-    torch.manual_seed(settings["seed"])
-    rng = np.random.default_rng(settings["seed"])
-    split = read_json(task.split_path)
-    train_x, train_y = load_images(task, split["splits"]["train"])
-    val_x, val_y = load_images(task, split["splits"]["validation"])
+    torch.manual_seed(seed)
+    rng = np.random.default_rng(seed)
 
     model = SmallNet()
     total_epochs = int(epochs or settings["epochs"])
@@ -146,19 +145,31 @@ def train(task: Task, epochs: int | None = None) -> dict[str, Any]:
     model.load_state_dict(best_state)
     scores = predict_scores(model, val_x)
     threshold = best_threshold(val_y, scores)
+    return model, threshold, {
+        "epochs": total_epochs,
+        "best_epoch": best_epoch,
+        "validation": classification_report(val_y, scores, threshold),
+        "train_seconds": time.perf_counter() - started,
+        "history": history,
+    }
+
+
+def train(task: Task, epochs: int | None = None) -> dict[str, Any]:
+    task.require_rights()
+    settings = task.config["train"]
+    split = read_json(task.split_path)
+    train_x, train_y = load_images(task, split["splits"]["train"])
+    val_x, val_y = load_images(task, split["splits"]["validation"])
+    model, threshold, facts = fit(task, train_x, train_y, val_x, val_y, epochs, settings["seed"])
     task.model_dir.mkdir(parents=True, exist_ok=True)
     torch.save(model.state_dict(), task.model_dir / "model.pt")
     summary = {
         "architecture": "SmallNet",
         "pretrained_weights": False,
         "parameters": sum(p.numel() for p in model.parameters()),
-        "epochs": total_epochs,
-        "best_epoch": best_epoch,
         "threshold": threshold,
-        "validation": classification_report(val_y, scores, threshold),
-        "train_seconds": time.perf_counter() - started,
         "threads": int(settings["threads"]),
-        "history": history,
+        **facts,
     }
     write_json(task.results_dir / "train.json", summary)
     return summary
