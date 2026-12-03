@@ -1,6 +1,6 @@
 # STATUS
 
-Updated: 2026-11-30. **This file is on branch `v2-work`; the hand-test build is `main` at `6119672` and is unchanged.** Private staging repo: `ajayjetty/oj-teach-staging`. Nothing is published.
+Updated: 2026-12-03. **This file is on branch `v2-work`; the hand-test build is `main` at `6119672` and is unchanged.** Private staging repo: `ajayjetty/oj-teach-staging`. Nothing is published.
 
 **V1 gate: NOT PASSED.** All build work is done. It waits for the owner's hand test (`HAND-TEST.md`, 5 cases, about 15 minutes; the longer `MANUAL_TEST.md` is optional) and then the `v0.1.0` tag.
 
@@ -37,7 +37,8 @@ Updated: 2026-11-30. **This file is on branch `v2-work`; the hand-test build is 
 | Model accuracy where metadata is wrong | 90.4% of 280 strict, 89.2% of 279 standard | same |
 | Generated 12-megapixel image, with decoding | median 57 ms JPEG, 241 ms PNG | `results/latency-large.json` |
 | Local server, generated 1600x1200 JPEG | 97.5 requests/s with 1 client, 169.0 with 2; 0 of 200 failed | `results/load.json` |
-| Free tests on this branch | 32 passed on 2026-11-29 | pytest |
+| Free tests, rerun 2026-12-03 | `main` 22 passed, `v2-work` 32 passed, no failures | `OMP_NUM_THREADS=3 nice -n 19 .venv/bin/python -m pytest -q` |
+| Held-out check, rerun 2026-12-03, same model file | 96.4% on 392, every count identical (137, 7, 7, 241); degraded, metadata and excluded figures identical; 2.5 s, 458 MB peak | `results/evaluation-recheck-2026-12-03.json`; the test set's second whole run, logged in `test_set_runs.jsonl` |
 
 Results are under `tasks/image-check/`. Timings were taken on a shared laptop at low priority, with other work running. Drift, outside scoring, the decision rule and folder import are tested on generated images only.
 
