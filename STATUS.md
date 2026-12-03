@@ -1,5 +1,7 @@
 # STATUS
 
+**2026-12-03: newer status, V2 work and resume commands are on branch `v2-work` (`git switch v2-work`, then read its STATUS.md). This `main` is the V1 hand-test build and is unchanged apart from this note. Rule: no GitHub Actions, run checks on the laptop.**
+
 Updated: 2026-11-27. Private staging repo: `ajayjetty/oj-teach-staging`. Nothing is published.
 
 **V1 gate: NOT PASSED.** All build work is done. It waits for the owner's hand test (`HAND-TEST.md`, 5 cases, about 15 minutes; the longer `MANUAL_TEST.md` is optional) and then the `v0.1.0` tag.
