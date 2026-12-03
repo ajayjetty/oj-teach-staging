@@ -70,6 +70,21 @@ No roadmap item is left that is free and needs no decision. Item 8 is extra work
 8. Free, optional: several training seeds, and score calibration from validation images.
 9. After V1 passes: review and merge `v2-work`. Also fix the old test count (`15 passed`, should be `22 passed`) in `main`'s `MANUAL_TEST.md`; left alone to keep the hand-test build fixed.
 
+## Running now
+
+Nothing. No background job, server or download is running.
+
+## Resume exactly
+
+```bash
+git clone git@github.com:ajayjetty/oj-teach-staging.git oj-teach && cd oj-teach && git switch v2-work
+python3 -m venv .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/pip install -e ".[train,test]"
+OMP_NUM_THREADS=3 nice -n 19 .venv/bin/python -m pytest -q   # expect 32 passed
+.venv/bin/oj-teach fetch && .venv/bin/oj-teach split          # images, about 2 GB, only for dataset work
+```
+
+On `main` the tests expect 22 passed. Do not retrain or re-run `evaluate` without a reason; the test set has had two whole runs, both logged.
+
 ## Picking this up from another account
 
 - Clone `ajayjetty/oj-teach-staging`, then follow the README quickstart. The trained model is in the repo.
