@@ -72,7 +72,7 @@ No roadmap item is left that is free and needs no decision. Item 8 is extra work
 
 ## Running now
 
-Paused by the desk on 2026-12-04: `scripts/seeds.py` (pid 35477, seeds 1 to 3, test images not used). It used about 80% CPU and the laptop froze. My earlier figure of 29% was wrong: it came from one `ps` reading, which averages CPU over time. Do not resume it until the desk says. It holds heavy slot 1 (`oj-teach-seeds`). Results so far would go to `tasks/image-check/results/seeds.json`; none are recorded yet. Before rerunning: limit the thread pools in the code (`torch.set_num_threads` alone did not keep it to 2 cores) and run through `run-heavy.sh`.
+Paused by the desk on 2026-12-04: `scripts/seeds.py` (pid 35477, seeds 1 to 3, test images not used). It used about 80% CPU and the laptop froze. My earlier figure of 29% was wrong: it came from one `ps` reading, which averages CPU over time. Do not resume it until the desk says. It holds heavy slot 1 (`oj-teach-seeds`). Results so far would go to `tasks/image-check/results/seeds.json`; none are recorded yet. `scripts/seeds.py` now caps every thread pool at 2 and sets torch inter-op threads to 1 (not yet run, so its CPU use is unmeasured). Rerun only after the desk agrees, with `"$HOME/Desktop/Claude Projects/OpenJetty-work/heavy-slots/run-heavy.sh" oj-teach-seeds nice -n 10 env PYTHONPATH=src .venv/bin/python scripts/seeds.py tasks/image-check 1 2 3`, and watch CPU with `top`, not one `ps` reading.
 
 ## Resume exactly
 

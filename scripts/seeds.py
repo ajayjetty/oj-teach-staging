@@ -2,6 +2,10 @@
 
 Scores are on the excluded ambiguous images, which no run trains on or chooses with.
 Validation figures are shown too, but validation chose each run's epoch and threshold."""
+import os
+# Cap every thread pool before numpy or torch load; torch.set_num_threads alone left other pools at full width.
+for name in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS"):
+    os.environ[name] = "2"
 import json, sys
 from pathlib import Path
 
@@ -10,6 +14,9 @@ import numpy as np
 from oj_teach.metrics import classification_report
 from oj_teach.task import Task, read_json
 from oj_teach.train import fit, load_images, predict_scores
+import torch
+
+torch.set_num_interop_threads(1)
 
 task = Task.load(sys.argv[1])
 seeds = [int(s) for s in sys.argv[2:]]
