@@ -28,4 +28,4 @@ Commands run from the repo folder. `rules` means `python scripts/check_rules.py`
 
 ## Full suite
 
-Queued on the laptop's shared heavy-job slot on 2026-12-04. Not finished when this was written, so checks marked "See below" are not yet passed.
+Queued on the laptop's shared heavy-job slot on 2026-12-04. Not finished when this was written, so checks marked "See below" are not yet passed. The F4, F5 and J2 tests passed on their own on 2026-12-04 with made-up pictures and no training.
