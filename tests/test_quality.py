@@ -106,3 +106,13 @@ def test_a_known_failure_is_one_plain_line(command, tmp_path, capsys):
     assert cli.main(["--task", str(tmp_path), *command]) == 2
     message = capsys.readouterr().err
     assert "Traceback" not in message and len(message.strip().splitlines()) == 1
+
+
+def test_documents_match_the_repo(monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    import check_docs
+    assert check_docs.main() == 0
+    claims = check_docs.readme_claims()
+    readme = (ROOT / "README.md").read_text()
+    assert check_docs.readme_problems(readme.replace("96.4%", "97.4%"), claims)
+    assert check_docs.readme_problems(readme + "\nNow 99.9% accurate.", claims)

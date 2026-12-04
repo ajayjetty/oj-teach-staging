@@ -56,7 +56,7 @@ Five folds over the 2,224 training and validation images, 0 test images, one see
 | Duplicate rule | Accuracy | Range across folds | Pothole recall | Pothole precision | Metadata only |
 |---|---|---|---|---|---|
 | Strict | 95.0% (94.0 to 95.8) | 93.9% to 96.6% | 92.9% | 93.5% | 87.4% |
-| Standard | 95.3% (94.4 to 96.2) | 94.1% to 96.2% | 92.2% | 95.0% | 87.5% |
+| Standard | 95.3% (94.4 to 96.1) | 94.1% to 96.2% | 92.2% | 95.0% | 87.5% |
 
 On images the metadata baseline gets wrong, the image model is right on 90.4% of 280 (strict) and 89.2% of 279 (standard). So it uses more than file size and dimensions, but visual differences between sources may still help it. The two rows use different folds, so their small difference does not measure leakage. The intervals treat images as independent, which near-duplicates are not.
 
