@@ -2,15 +2,19 @@
 import ast
 import hashlib
 import json
+import os
 import subprocess
 import sys
+import threading
 from pathlib import Path
 
 import pytest
 
 from oj_teach import cli, compare
+from oj_teach.evaluate import evaluate
 from oj_teach.predictor import Predictor
-from test_toolkit import copy_task, picture, trained  # noqa: F401
+from oj_teach.serve import make_server
+from test_toolkit import copy_task, picture, post, trained  # noqa: F401
 
 ROOT = Path(__file__).resolve().parents[1]
 PRICES = ["--input-price", "2", "--output-price", "10"]
@@ -116,6 +120,9 @@ def test_documents_match_the_repo(monkeypatch):
     readme = (ROOT / "README.md").read_text()
     assert check_docs.readme_problems(readme.replace("96.4%", "97.4%"), claims)
     assert check_docs.readme_problems(readme + "\nNow 99.9% accurate.", claims)
+    table = (ROOT / "quality/CLAIMS.md").read_text()
+    assert check_docs.claim_problems("It also reads X-rays.\n" + readme, claims, table)
+    assert check_docs.claim_problems(readme, claims, table.replace("test_training_never", "test_gone"))
 
 
 @pytest.mark.parametrize("text, says", [("{", "not valid JSON"), ('{"name": "x", "dataset": {}}', "missing")])
@@ -125,3 +132,47 @@ def test_a_broken_task_file_is_named(text, says, tmp_path, capsys):
     assert cli.main(["--task", str(tmp_path), "manifest"]) == 2
     message = capsys.readouterr().err
     assert "task.json" in message and says in message and len(message.strip().splitlines()) == 1
+
+
+watched = None  # A list while the server is being watched. Audit hooks cannot be removed.
+
+
+def watch(event, args):
+    if watched is None:
+        return
+    if event == "open" and (set(str(args[1] or "")) & set("wax+") or (args[2] or 0) & (os.O_WRONLY | os.O_RDWR)):
+        watched.append(f"wrote {args[0]}")
+    if event == "socket.connect" and args[1][0] != "127.0.0.1":
+        watched.append(f"connected to {args[1]}")
+
+
+def test_a_checked_photo_is_not_saved_or_sent(tmp_path):
+    global watched
+    sys.addaudithook(watch)
+    server = make_server(Predictor(ROOT / "tasks/image-check/model"), 0)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    watched = []
+    try:
+        (tmp_path / "control").write_text("the watcher must see this")
+        assert watched
+        watched.clear()
+        status, _ = post(f"http://127.0.0.1:{server.server_address[1]}/predict", picture(1, True))
+        assert status == 200 and watched == []
+    finally:
+        watched = None
+        server.shutdown()
+        server.server_close()
+
+
+def test_each_evaluation_is_logged(trained, tmp_path):
+    task = copy_task(trained[0], tmp_path)
+    log = task.results_dir / "test_set_runs.jsonl"
+    before = len(log.read_text().splitlines()) if log.exists() else 0
+    evaluate(task)
+    evaluate(task)
+    assert len(log.read_text().splitlines()) == before + 2
+
+
+def test_steps_called_unrun_have_no_result():
+    results = ROOT / "tasks/image-check/results"
+    assert not (results / "comparison.json").exists() and not (results / "outside.json").exists()

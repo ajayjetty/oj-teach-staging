@@ -45,7 +45,7 @@ Exported model, 392 held-out images the model never trained on. Full figures are
 | Baseline: always answer "no pothole" | 63.3% | 0% | not applicable |
 | Baseline: file size and dimensions only, no pixels | 85.7% | 70.8% | 87.9% |
 
-**Read the last row carefully.** A model that never sees the picture reaches 85.7%, because pothole and non-pothole images in this dataset tend to come from different sources. The 96.4% is therefore not an estimate of accuracy on your roads. No outside test set has been run yet.
+**Read the last row carefully.** A model that never sees the picture reaches 85.7%, which suggests that pothole and non-pothole images in this dataset often come from different sources. The 96.4% is therefore not an estimate of accuracy on your roads. No outside test set has been run yet.
 
 The model has 39,457 parameters and is 160,298 bytes. Inference took a median of 0.45 ms per image on one Apple silicon CPU thread, excluding image decoding and resizing.
 

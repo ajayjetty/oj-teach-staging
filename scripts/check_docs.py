@@ -66,6 +66,27 @@ def readme_problems(readme: str, claims: list[str]) -> list[str]:
     return found + [f"README figure with no stored result: {figure}" for figure in re.findall(r"\d+\.\d+%", rest)]
 
 
+def claim_problems(readme: str, measured: list[str], table: str) -> list[str]:
+    """Every README sentence needs a row in quality/CLAIMS.md, and every row needs a proof that exists."""
+    rows = [line.strip("| ").split(" | ") for line in table.splitlines() if line.startswith("| ")][1:]
+    tests = "\n".join(p.read_text() for p in (ROOT / "tests").glob("*.py"))
+    found = [f"CLAIMS.md quotes text not in the README: {quote}" for quote, _ in rows if quote not in readme]
+    for quote, proof in rows:
+        named = re.findall(r"`([^`]+)`", proof)
+        if not named and proof not in ("Limit", "Instruction", "Status"):
+            found.append(f"CLAIMS.md has no proof for: {quote}")
+        for name in named:
+            if not (f"def {name}(" in tests or (ROOT / name).is_file()):
+                found.append(f"CLAIMS.md names a missing proof: {name}")
+    prose = re.sub(r"```.*?```", "", readme.split("## Documentation")[0], flags=re.S)
+    lines = [line.lstrip("> ") for line in prose.splitlines() if line.strip() and line[0] not in "#|"]
+    known = [quote for quote, _ in rows] + measured
+    for sentence in (s for line in lines for s in re.split(r"\.\**\s+(?=[A-Z*`])", line)):
+        if not any(quote in sentence for quote in known):
+            found.append(f"README sentence with no row in CLAIMS.md: {sentence}")
+    return found
+
+
 def link_problems() -> list[str]:
     found = []
     documents = [*ROOT.glob("*.md"), *ROOT.glob("docs/*.md"), *ROOT.glob("quality/*.md"), *ROOT.glob("tasks/*/*.md")]
@@ -97,7 +118,9 @@ def unused_code() -> list[str]:
 
 def main() -> int:
     readme = (ROOT / "README.md").read_text()
-    found = readme_problems(readme, readme_claims()) + link_problems() + settings_problems() + unused_code()
+    claims = readme_claims()
+    found = readme_problems(readme, claims) + claim_problems(readme, claims, (ROOT / "quality/CLAIMS.md").read_text())
+    found += link_problems() + settings_problems() + unused_code()
     print("\n".join(found) or "No problems found.")
     return 1 if found else 0
 

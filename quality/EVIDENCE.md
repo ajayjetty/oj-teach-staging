@@ -13,7 +13,7 @@ Commands run from the repo folder. `rules` means `python scripts/check_rules.py`
 | B1 strict type check | **Not run** | No type checker is installed, and installing one is a download. All 87 functions in `src` have typed arguments and returns |
 | B3 typed values | Not applicable | No database. Results are JSON numbers with the unit in the field name |
 | B5 no hidden failure | Pass | `rules`: 4 handlers that neither raise nor return, each reviewed in the script |
-| C2 suite green | Pass | `suite`: 51 passed here; 22 passed on `main` on 2026-12-03 |
+| C2 suite green | Pass | `suite`: 54 passed here; 22 passed on `main` on 2026-12-03 |
 | F3 a tool not offered cannot run | Not applicable | The large model is offered one answer field and no action |
 | F4 nothing leaves without a yes | Pass | `test_nothing_is_sent_without_an_explicit_paid_run` |
 | F5 nothing is sent twice | Pass | `test_every_paid_call_is_recorded_and_none_is_repeated`. A call that failed is sent again on the next run |
@@ -39,7 +39,7 @@ Commands run from the repo folder. `rules` means `python scripts/check_rules.py`
 | B4, B6 bad input refused in plain words | Pass | `test_server_answers_and_refuses`, `test_a_known_failure_is_one_plain_line`, `test_a_broken_task_file_is_named` |
 | C1 clean clone, no keys, no network | Pass | Commit `aeff639`: 49 passed. Outside network blocked and checked (`curl` failed). Used already installed packages |
 | C3 outcome tests | Partial | Training, serving, comparing, importing and drift are tested on their results. Not mapped flow by flow |
-| C4 tests can fail | Pass | Three breaks, three red tests: answer flipped, leaking split saved, paid answer bought twice |
+| C4 tests can fail | Pass | Five breaks, five red tests: answer flipped, leaking split saved, paid answer bought twice, checked photo saved, evaluation log overwritten |
 | C5 made-up fixtures | Pass | Test pictures are drawn by code |
 | C6, D2 recorded real-model run | **Open** | Needs a paid run. The small model has a recorded held-out evaluation |
 | D1 success criteria | Pass | `docs/COMPARISON-RULES.md`, written before any large-model run |
@@ -53,7 +53,7 @@ Commands run from the repo folder. `rules` means `python scripts/check_rules.py`
 | J3 cost and latency published | Partial | `PERFORMANCE.md`. Large-model cost is unmeasured |
 | J5 health and timeouts | Pass | `/health` exists; `test_server_drops_slow_upload`. The paid call has a 60 second timeout |
 | K2, K5 upgrade and rollback | Not applicable | Nothing has been released |
-| L1, L2 README claims proven | Partial | `docs` checks every measured README figure. Feature statements are not mapped |
+| L1, L2 README claims proven | Pass | `docs` checks every measured figure against stored results, and every README sentence against [CLAIMS.md](CLAIMS.md) |
 | L3 quick start from a clean machine | Partial | A fresh install is a download and was not rerun |
 | L4, L6 settings and standard files | Pass | `docs` |
 | L5 links | Partial | `docs` checks links inside the repo, not outside ones |
@@ -63,4 +63,4 @@ Commands run from the repo folder. `rules` means `python scripts/check_rules.py`
 
 ## Full suite
 
-2026-12-04, the commit that adds this line, through the laptop's heavy-job slot, 2 threads: `51 passed, 8 warnings in 15.48s`. The warnings are PyTorch notices about its older export method.
+2026-12-04, the commit that adds this line, through the laptop's heavy-job slot, 2 threads: `54 passed, 8 warnings in 12.97s`. The warnings are PyTorch notices about its older export method.
