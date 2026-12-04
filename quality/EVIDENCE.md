@@ -13,14 +13,14 @@ Commands run from the repo folder. `rules` means `python scripts/check_rules.py`
 | B1 strict type check | **Not run** | No type checker is installed, and installing one is a download. All 87 functions in `src` have typed arguments and returns |
 | B3 typed values | Not applicable | No database. Results are JSON numbers with the unit in the field name |
 | B5 no hidden failure | Pass | `rules`: 4 handlers that neither raise nor return, each reviewed in the script |
-| C2 suite green | See below | `suite` |
+| C2 suite green | Pass | `suite`: 41 passed here; 22 passed on `main` on 2026-12-03 |
 | F3 a tool not offered cannot run | Not applicable | The large model is offered one answer field and no action |
-| F4 nothing leaves without a yes | See below | `test_nothing_is_sent_without_an_explicit_paid_run` |
-| F5 nothing is sent twice | See below | `test_every_paid_call_is_recorded_and_none_is_repeated`. A call that failed is sent again on the next run |
+| F4 nothing leaves without a yes | Pass | `test_nothing_is_sent_without_an_explicit_paid_run` |
+| F5 nothing is sent twice | Pass | `test_every_paid_call_is_recorded_and_none_is_repeated`. A call that failed is sent again on the next run |
 | H2 secrets from the environment | Pass | `git ls-files \| grep -E '(^\|/)\.env($\|\.)' \| grep -v example` prints nothing |
 | I3 one lockfile | Pass | `pip install --dry-run --no-index --no-deps -r requirements.lock`: all 24 already satisfied |
 | J1 audit log | Not applicable | No user records are kept |
-| J2 every model call recorded | See below | Same test as F5; `oj-teach calls` prints them. Covers paid calls, not the local model |
+| J2 every model call recorded | Pass | Same test as F5; `oj-teach calls` prints them. Covers paid calls, not the local model |
 | J4 limits never cut work | Reviewed | Limits found: 15 MB and 64 megapixels per photo, 10 seconds for a stalled upload, 64 tokens for the typed answer. Each ends in a clear refusal or error, none shortens a result |
 | K1 old data readable | Pass | `test_committed_v1_model_still_answers`: the V1 model file answers under this code |
 | K3 nothing deletes user data | Pass, with one known issue | `rules`: no delete call. Overwriting is `KNOWN_ISSUES.md` item 19 |
@@ -28,4 +28,4 @@ Commands run from the repo folder. `rules` means `python scripts/check_rules.py`
 
 ## Full suite
 
-Queued on the laptop's shared heavy-job slot on 2026-12-04. Not finished when this was written, so checks marked "See below" are not yet passed. The F4, F5 and J2 tests passed on their own on 2026-12-04 with made-up pictures and no training.
+2026-12-04, commit `4d423d8`, through the laptop's heavy-job slot, 2 threads: `41 passed, 8 warnings in 13.57s`, 363 MB peak. The warnings are PyTorch notices about its older export method.
