@@ -4,10 +4,17 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, Dict
 
 
 RIGHTS_FIELDS = ("commercial_use", "resale_of_trained_model", "attribution", "checked_on", "basis")
+
+
+class Settings(Dict[str, Any]):
+    """Task settings. Reading a setting that is not there names it."""
+
+    def __missing__(self, key: str) -> Any:
+        raise ValueError(f"task.json is missing the setting {key!r}.")
 
 
 @dataclass(frozen=True)
@@ -18,7 +25,10 @@ class Task:
     @classmethod
     def load(cls, root: str | Path) -> "Task":
         path = Path(root).resolve()
-        return cls(path, json.loads((path / "task.json").read_text()))
+        try:
+            return cls(path, json.loads((path / "task.json").read_text(), object_hook=Settings))
+        except json.JSONDecodeError as error:
+            raise ValueError(f"task.json is not valid JSON: {error}") from error
 
     def require_rights(self) -> None:
         """Refuse to train on a dataset whose usage rights are not recorded."""

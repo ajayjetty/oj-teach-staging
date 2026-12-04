@@ -116,3 +116,12 @@ def test_documents_match_the_repo(monkeypatch):
     readme = (ROOT / "README.md").read_text()
     assert check_docs.readme_problems(readme.replace("96.4%", "97.4%"), claims)
     assert check_docs.readme_problems(readme + "\nNow 99.9% accurate.", claims)
+
+
+@pytest.mark.parametrize("text, says", [("{", "not valid JSON"), ('{"name": "x", "dataset": {}}', "missing")])
+def test_a_broken_task_file_is_named(text, says, tmp_path, capsys):
+    (tmp_path / "task.json").write_text(text)
+    (tmp_path / "manifest.json").write_text('{"files": []}')
+    assert cli.main(["--task", str(tmp_path), "manifest"]) == 2
+    message = capsys.readouterr().err
+    assert "task.json" in message and says in message and len(message.strip().splitlines()) == 1

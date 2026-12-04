@@ -37,7 +37,7 @@ Updated: 2026-12-04. **This file is on branch `v2-work`; the hand-test build is 
 | Model accuracy where metadata is wrong | 90.4% of 280 strict, 89.2% of 279 standard | same |
 | Generated 12-megapixel image, with decoding | median 57 ms JPEG, 241 ms PNG | `results/latency-large.json` |
 | Local server, generated 1600x1200 JPEG | 97.5 requests/s with 1 client, 169.0 with 2; 0 of 200 failed | `results/load.json` |
-| Free tests, rerun 2026-12-03 | `main` 22 passed; `v2-work` 48 passed on 2026-12-04, no failures | `OMP_NUM_THREADS=3 nice -n 19 .venv/bin/python -m pytest -q` |
+| Free tests, rerun 2026-12-03 | `main` 22 passed; `v2-work` 51 passed on 2026-12-04, no failures | `OMP_NUM_THREADS=3 nice -n 19 .venv/bin/python -m pytest -q` |
 | Held-out check, rerun 2026-12-03, same model file | 96.4% on 392, every count identical (137, 7, 7, 241); degraded, metadata and excluded figures identical; 2.5 s, 458 MB peak | `results/evaluation-recheck-2026-12-03.json`; the test set's second whole run, logged in `test_set_runs.jsonl` |
 
 Results are under `tasks/image-check/`. Timings were taken on a shared laptop at low priority, with other work running. Drift, outside scoring, the decision rule and folder import are tested on generated images only.
@@ -49,7 +49,7 @@ Results are under `tasks/image-check/`. Timings were taken on a shared laptop at
 - **Any comparison with a large model.** The step is built and labeled `NOT RUN`. No paid call was made, so accuracy, cost and speed against a large model are unknown.
 - **The right to sell a trained model.** Needs legal review.
 - **Behavior on non-road photos, other platforms, or across training seeds.**
-- **Any level of the quality standard.** Level 1 is recorded in `quality/EVIDENCE.md`; the type checker has not been run (installing one is a download).
+- **Any level of the quality standard.** Both levels are recorded in `quality/EVIDENCE.md`. Level 1 lacks only the type check (installing a checker is a download). Level 2 has open and partial items.
 
 ## Owner list for V1
 
@@ -80,7 +80,7 @@ Paused by the desk on 2026-12-04: `scripts/seeds.py` (pid 35477, seeds 1 to 3, t
 ```bash
 git clone https://github.com/ajayjetty/oj-teach-staging.git oj-teach && cd oj-teach && git switch v2-work
 python3 -m venv .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/pip install -e ".[train,test]"
-OMP_NUM_THREADS=3 nice -n 19 .venv/bin/python -m pytest -q   # expect 49 passed
+OMP_NUM_THREADS=3 nice -n 19 .venv/bin/python -m pytest -q   # expect 51 passed
 .venv/bin/oj-teach fetch && .venv/bin/oj-teach split          # images, about 2 GB, only for dataset work
 ```
 

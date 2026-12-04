@@ -8,6 +8,7 @@
 - Every paid model call is recorded with size, time and cost (`oj-teach calls`). A stopped comparison continues without paying again for answers it already has.
 - Fixed: `compare --run --limit 0` would have sent the whole test set. Counts below 1 are now refused.
 - Importing a photo folder refuses to replace a downloaded dataset's file list.
+- A broken `task.json` is named, with the missing setting.
 - Known failures print one plain line instead of an error dump.
 - Build checks (`scripts/check_rules.py`) and locked versions (`requirements.lock`).
 
