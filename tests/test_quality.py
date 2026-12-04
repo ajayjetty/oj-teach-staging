@@ -1,0 +1,85 @@
+"""Checks behind quality/EVIDENCE.md."""
+import ast
+import hashlib
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+from oj_teach import cli, compare
+from oj_teach.predictor import Predictor
+from test_toolkit import copy_task, picture, trained  # noqa: F401
+
+ROOT = Path(__file__).resolve().parents[1]
+PRICES = ["--input-price", "2", "--output-price", "10"]
+
+
+def answer(label="pothole"):
+    return {"content": [{"type": "tool_use", "input": {"label": label}}],
+            "usage": {"input_tokens": 1000, "output_tokens": 10}}
+
+
+def test_build_rules_pass():
+    result = subprocess.run([sys.executable, str(ROOT / "scripts/check_rules.py")], capture_output=True, text=True)
+    assert result.returncode == 0, result.stdout + result.stderr
+
+
+@pytest.mark.parametrize("rule, code", [
+    ("A2", "import some_pack"),
+    ("A4", "def f(reply): return reply.startswith('yes')"),
+    ("A6", "from urllib.request import urlopen"),
+    ("B5", "def f():\n try: g()\n except ValueError: pass"),
+    ("K3", "def f(path): path.unlink()"),
+])
+def test_build_rules_can_fail(rule, code, tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    import check_rules
+    ast.parse(code)
+    planted = tmp_path / "planted.py"
+    planted.write_text(code)
+    assert [p for p in check_rules.problems_in(planted) if p.startswith(rule)]
+
+
+def test_every_paid_call_is_recorded_and_none_is_repeated(trained, tmp_path, capsys):
+    task = copy_task(trained[0], tmp_path)
+    sent = []
+
+    def breaks_on_third(body):
+        sent.append(body)
+        return answer("not a label" if len(sent) == 3 else "pothole")
+
+    with pytest.raises(ValueError):
+        compare.run(task, "stand-in", 2.0, 10.0, limit=4, transport=breaks_on_third)
+    calls = compare.recorded_calls(task)
+    assert [c["status"] for c in calls] == ["answered", "answered", "failed"]
+    assert all(c["request_bytes"] > 0 and c["ms"] >= 0 and c["cost_usd"] == pytest.approx(0.0021) for c in calls)
+
+    result = compare.run(task, "stand-in", 2.0, 10.0, limit=4, transport=breaks_on_third)
+    assert result["answers_reused_from_earlier_runs"] == 2 and len(sent) == 5
+    compare.run(task, "stand-in", 2.0, 10.0, limit=4, transport=breaks_on_third)
+    assert len(sent) == 5
+    assert cli.main(["--task", str(task.root), "calls"]) == 0
+    assert len(json.loads(capsys.readouterr().out)) == 5
+
+
+def test_nothing_is_sent_without_an_explicit_paid_run(trained, monkeypatch):
+    def refuse(*args, **kwargs):
+        raise AssertionError("an outside call was made")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "made-up")
+    monkeypatch.setattr(compare.urllib.request, "urlopen", refuse)
+    task = ["--task", str(trained[0].root), "compare"]
+    assert cli.main(task) == 0
+    assert cli.main(task + ["--model", "m", *PRICES]) == 0
+    assert cli.main(task + ["--run"]) == 2
+    for limit in ("0", "-1"):
+        with pytest.raises(SystemExit):
+            cli.main(task + ["--run", "--model", "m", *PRICES, "--limit", limit])
+
+
+def test_committed_v1_model_still_answers():
+    folder = ROOT / "tasks/image-check/model"
+    predictor = Predictor(folder)
+    assert hashlib.sha256((folder / "model.onnx").read_bytes()).hexdigest() == predictor.info["onnx_sha256"]
+    assert predictor.predict_bytes(picture(1, True))["label"] in predictor.info["labels"]

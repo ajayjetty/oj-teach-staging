@@ -21,7 +21,7 @@ python3 -m venv .venv
 ```
 
 ```bash
-.venv/bin/pip install -e ".[train,test]"
+.venv/bin/pip install -c requirements.lock -e ".[train,test]"
 ```
 
 ```bash

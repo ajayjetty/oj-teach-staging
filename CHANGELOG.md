@@ -5,6 +5,9 @@
 - Commands: `crossval`, `outside`, `decide`, `import-folder` and `drift`.
 - Cross-validation, large-image latency and local load measured.
 - Third-party notices for direct dependencies.
+- Every paid model call is recorded with size, time and cost (`oj-teach calls`). A stopped comparison continues without paying again for answers it already has.
+- Fixed: `compare --run --limit 0` would have sent the whole test set. Counts below 1 are now refused.
+- Build checks (`scripts/check_rules.py`) and locked versions (`requirements.lock`).
 
 ## Unreleased (V1, not tagged)
 

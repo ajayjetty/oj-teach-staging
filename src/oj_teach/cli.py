@@ -12,6 +12,12 @@ from .preprocess import BadImage
 from .task import Task
 
 
+def at_least_one(text: str) -> int:
+    value = int(text)
+    if value < 1:
+        raise argparse.ArgumentTypeError("must be 1 or more")
+    return value
+
 
 def default_task(here: Path = Path(__file__)) -> Path:
     """The Image Check folder in the source tree, or under the current folder for a non-editable install."""
@@ -36,7 +42,7 @@ def parser() -> argparse.ArgumentParser:
     commands.add_parser("fetch", help="download and verify the images")
     commands.add_parser("split", help="make a train, validation and test split with no leakage")
     train = commands.add_parser("train", help="train on CPU")
-    train.add_argument("--epochs", type=int)
+    train.add_argument("--epochs", type=at_least_one)
     commands.add_parser("export", help="export to ONNX")
     commands.add_parser("evaluate", help="measure on the held-out test images")
     compare = commands.add_parser("compare", help="plan or run the large-model comparison")
@@ -44,11 +50,12 @@ def parser() -> argparse.ArgumentParser:
     compare.add_argument("--model")
     compare.add_argument("--input-price", type=float, help="dollars per million input tokens")
     compare.add_argument("--output-price", type=float, help="dollars per million output tokens")
-    compare.add_argument("--limit", type=int)
+    compare.add_argument("--limit", type=at_least_one)
+    commands.add_parser("calls", help="show the last 10 paid model calls: size, time and cost")
     cross = commands.add_parser("crossval", help="grouped cross-validation, never reads test images")
     cross.add_argument("--folds", type=int, default=5)
     cross.add_argument("--rule", choices=["standard", "strict"], default="strict")
-    cross.add_argument("--epochs", type=int)
+    cross.add_argument("--epochs", type=at_least_one)
     outside = commands.add_parser("outside", help="score your own labeled photos")
     outside.add_argument("folder")
     outside.add_argument("--source", required=True, help="where the photos came from")
@@ -104,6 +111,9 @@ def main(argv: list[str] | None = None) -> int:
             print("A paid run needs --model, --input-price and --output-price.", file=sys.stderr)
             return 2
         show(compare.run(task, args.model, args.input_price, args.output_price, args.limit))
+    elif args.command == "calls":
+        from .compare import recorded_calls
+        show(recorded_calls(task)[-10:])
     elif args.command == "crossval":
         from .crossval import cross_validate
         show(cross_validate(task, args.folds, args.rule, args.epochs))
