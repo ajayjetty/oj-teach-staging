@@ -1,6 +1,6 @@
 # STATUS
 
-Updated: 2026-12-03. **This file is on branch `v2-work`; the hand-test build is `main` at `6119672` and is unchanged.** Private staging repo: `ajayjetty/oj-teach-staging`. Nothing is published.
+Updated: 2026-12-04. **This file is on branch `v2-work`; the hand-test build is `main` at `6119672` and is unchanged.** Private staging repo: `ajayjetty/oj-teach-staging`. Nothing is published.
 
 **V1 gate: NOT PASSED.** All build work is done. It waits for the owner's hand test (`HAND-TEST.md`, 5 cases, about 15 minutes; the longer `MANUAL_TEST.md` is optional) and then the `v0.1.0` tag.
 
@@ -72,7 +72,7 @@ No roadmap item is left that is free and needs no decision. Item 8 is extra work
 
 ## Running now
 
-Nothing. No background job, server or download is running.
+Paused by the desk on 2026-12-04: `scripts/seeds.py` (pid 35477, seeds 1 to 3, test images not used). It used about 80% CPU and the laptop froze. My earlier figure of 29% was wrong: it came from one `ps` reading, which averages CPU over time. Do not resume it until the desk says. It holds heavy slot 1 (`oj-teach-seeds`). Results so far would go to `tasks/image-check/results/seeds.json`; none are recorded yet. Before rerunning: limit the thread pools in the code (`torch.set_num_threads` alone did not keep it to 2 cores) and run through `run-heavy.sh`.
 
 ## Resume exactly
 
