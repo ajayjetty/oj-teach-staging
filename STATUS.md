@@ -61,7 +61,7 @@ Results are under `tasks/image-check/`. Timings were taken on a shared laptop at
 No roadmap item is left that is free and needs no decision. Item 8 is extra work beyond the roadmap. Proposed, in order:
 
 1. OWNER: hand test V1 (`HAND-TEST.md` on `main`).
-2. OWNER yes to download: Bandung Pothole Image Dataset (50 images, CC BY 4.0) as the first outside test. Too small to settle accuracy; a larger set is still wanted.
+2. OWNER yes to download: Bandung Pothole Image Dataset (50 images, CC BY 4.0) as the first outside test. Too small to settle accuracy: the pass rules (`docs/COMPARISON-RULES.md`) need 100, so a larger set is still wanted.
 3. OWNER yes and budget: one large-model run on the 392 test images. `compare` with no flags shows what would be sent.
 4. OWNER yes to download: the garbage folders of the same dataset, to measure answers on non-pothole scenes.
 5. OWNER choice and download: a second worked example through the template.

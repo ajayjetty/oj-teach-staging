@@ -42,7 +42,8 @@ Commands run from the repo folder. `rules` means `python scripts/check_rules.py`
 | C4 tests can fail | Pass | Three breaks, three red tests: answer flipped, leaking split saved, paid answer bought twice |
 | C5 made-up fixtures | Pass | Test pictures are drawn by code |
 | C6, D2 recorded real-model run | **Open** | Needs a paid run. The small model has a recorded held-out evaluation |
-| D1, D3, D4, D7 eval set and criteria | **Open** | Not written for the large-model comparison |
+| D1 success criteria | Pass | `docs/COMPARISON-RULES.md`, written before any large-model run |
+| D3, D4, D7 regression and negative cases | **Open** | Not written for the large-model comparison |
 | E1 to E5, F1, F2, F6, F7 | Partial | The large model sees one image and one fixed question, and can return only one of two labels (`test_compare_refuses_free_text_answer`). No case with hidden instructions in an image has been run |
 | C7, G1, G2 account isolation | Not applicable | No accounts |
 | H1 no secrets in history | Partial | A search of every commit for common key formats found none. `gitleaks` is not installed |

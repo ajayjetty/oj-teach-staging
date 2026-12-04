@@ -6,7 +6,7 @@ Choose your limits **before** you look at results, then run one command:
 oj-teach decide --min-recall 0.95 --max-accuracy-loss 0.01 --min-images 100
 ```
 
-Those numbers are only an example. Pick your own from what a miss costs you.
+Pick your own numbers from what a miss costs you. Image Check's are in [its pass rules](COMPARISON-RULES.md).
 
 The command answers `CANNOT DECIDE` unless it has an outside photo result that is large enough and covers both labels, a large-model run on the whole held-out test set, and results that belong to the same model file. Otherwise it answers `SMALL MODEL MEETS THE LIMITS` or `KEEP THE LARGE MODEL`.
 
