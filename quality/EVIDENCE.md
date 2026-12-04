@@ -13,7 +13,7 @@ Commands run from the repo folder. `rules` means `python scripts/check_rules.py`
 | B1 strict type check | **Not run** | No type checker is installed, and installing one is a download. All 87 functions in `src` have typed arguments and returns |
 | B3 typed values | Not applicable | No database. Results are JSON numbers with the unit in the field name |
 | B5 no hidden failure | Pass | `rules`: 4 handlers that neither raise nor return, each reviewed in the script |
-| C2 suite green | Pass | `suite`: 41 passed here; 22 passed on `main` on 2026-12-03 |
+| C2 suite green | Pass | `suite`: 48 passed here; 22 passed on `main` on 2026-12-03 |
 | F3 a tool not offered cannot run | Not applicable | The large model is offered one answer field and no action |
 | F4 nothing leaves without a yes | Pass | `test_nothing_is_sent_without_an_explicit_paid_run` |
 | F5 nothing is sent twice | Pass | `test_every_paid_call_is_recorded_and_none_is_repeated`. A call that failed is sent again on the next run |
@@ -23,9 +23,9 @@ Commands run from the repo folder. `rules` means `python scripts/check_rules.py`
 | J2 every model call recorded | Pass | Same test as F5; `oj-teach calls` prints them. Covers paid calls, not the local model |
 | J4 limits never cut work | Reviewed | Limits found: 15 MB and 64 megapixels per photo, 10 seconds for a stalled upload, 64 tokens for the typed answer. Each ends in a clear refusal or error, none shortens a result |
 | K1 old data readable | Pass | `test_committed_v1_model_still_answers`: the V1 model file answers under this code |
-| K3 nothing deletes user data | Pass, with one known issue | `rules`: no delete call. Overwriting is `KNOWN_ISSUES.md` item 19 |
+| K3 nothing deletes user data | Pass | `rules`: no delete call. `test_folder_import_never_replaces_a_downloaded_datasets_list` failed before the fix and passes after it |
 | M4 web and phone match | Pass | One page serves both; `git diff --stat main -- src/oj_teach/demo.html` prints nothing, so no screen changed |
 
 ## Full suite
 
-2026-12-04, commit `4d423d8`, through the laptop's heavy-job slot, 2 threads: `41 passed, 8 warnings in 13.57s`, 363 MB peak. The warnings are PyTorch notices about its older export method.
+2026-12-04, the commit that adds this line, through the laptop's heavy-job slot, 2 threads: `48 passed, 8 warnings in 25.23s`. Peak memory was 363 MB on the earlier 41-test run. The warnings are PyTorch notices about its older export method.

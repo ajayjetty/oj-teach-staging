@@ -6,7 +6,9 @@ from pathlib import Path
 from typing import Any
 
 from .data import fetch
-from .task import Task, write_json
+from .task import Task, read_json, write_json
+
+LOCAL = "local folder"
 
 
 def import_folder(task: Task, source: Path) -> dict[str, Any]:
@@ -15,6 +17,11 @@ def import_folder(task: Task, source: Path) -> dict[str, Any]:
     dataset = task.config["dataset"]
     if not dataset.get("license"):
         raise ValueError("The task's dataset license is not recorded.")
+    if task.manifest_path.exists() and read_json(task.manifest_path).get("source") != LOCAL:
+        raise ValueError(
+            f"The task {task.name!r} already has a file list from a downloaded dataset, and importing would replace it. "
+            "Make your own task folder and pass it with --task."
+        )
     files = []
     for label in task.labels:
         directory = source / label
@@ -30,5 +37,5 @@ def import_folder(task: Task, source: Path) -> dict[str, Any]:
     absent = [label for label in task.labels if not any(f["label"] == label for f in files)]
     if absent:
         raise ValueError(f"No files for: {', '.join(absent)}")
-    write_json(task.manifest_path, {"license": dataset["license"], "source": "local folder", "files": files})
+    write_json(task.manifest_path, {"license": dataset["license"], "source": LOCAL, "files": files})
     return fetch(task, get=lambda name: (source / name).read_bytes(), workers=1)

@@ -26,7 +26,8 @@ TEXT_MATCHES = {
 REVIEWED_HANDLERS = {
     ("outside.py", "evaluate_outside"): "the file is listed as unreadable in the result",
     ("drift.py", "drift"): "the file is listed as unreadable in the result",
-    ("cli.py", "main"): "Ctrl-C stops the demo server",
+    ("cli.py", "main"): "the reason is printed and the exit code is 2",
+    ("cli.py", "run_command"): "Ctrl-C stops the demo server",
     ("serve.py", "do_POST"): "the caller gets a 400 with the reason",
 }
 # A6: one place per kind of outside call.

@@ -83,3 +83,26 @@ def test_committed_v1_model_still_answers():
     predictor = Predictor(folder)
     assert hashlib.sha256((folder / "model.onnx").read_bytes()).hexdigest() == predictor.info["onnx_sha256"]
     assert predictor.predict_bytes(picture(1, True))["label"] in predictor.info["labels"]
+
+
+def test_folder_import_never_replaces_a_downloaded_datasets_list(tmp_path, capsys):
+    task = tmp_path / "tasks" / "image-check"
+    task.mkdir(parents=True)
+    for name in ("task.json", "manifest.json"):
+        (task / name).write_bytes((ROOT / "tasks/image-check" / name).read_bytes())
+    before = (task / "manifest.json").read_bytes()
+    for label in ("pothole", "no_pothole"):
+        (tmp_path / "photos" / label).mkdir(parents=True)
+        (tmp_path / "photos" / label / "a.png").write_bytes(picture(1, label == "pothole"))
+    assert cli.main(["--task", str(task), "import-folder", str(tmp_path / "photos")]) == 2
+    assert (task / "manifest.json").read_bytes() == before
+    message = capsys.readouterr().err
+    assert "already has a file list from a downloaded dataset" in message and "--task" in message
+
+
+@pytest.mark.parametrize("command", [["train"], ["split"], ["evaluate"], ["compare"], ["crossval"], ["fetch"]])
+def test_a_known_failure_is_one_plain_line(command, tmp_path, capsys):
+    (tmp_path / "task.json").write_bytes((ROOT / "tasks/_template/task.json").read_bytes())
+    assert cli.main(["--task", str(tmp_path), *command]) == 2
+    message = capsys.readouterr().err
+    assert "Traceback" not in message and len(message.strip().splitlines()) == 1

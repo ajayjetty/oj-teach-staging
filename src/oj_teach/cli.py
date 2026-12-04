@@ -77,10 +77,15 @@ def parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
     try:
-        task = Task.load(resolve_task(args.task))
-    except ValueError as error:
+        return run_command(args, Task.load(resolve_task(args.task)))
+    except FileNotFoundError as error:
+        print(f"A needed file is missing: {error.filename}. Run the earlier steps first.", file=sys.stderr)
+    except (ValueError, RuntimeError, OSError) as error:
         print(error, file=sys.stderr)
-        return 2
+    return 2
+
+
+def run_command(args: argparse.Namespace, task: Task) -> int:
     if args.command == "manifest":
         from .data import build_manifest
         manifest = build_manifest(task)
@@ -119,26 +124,18 @@ def main(argv: list[str] | None = None) -> int:
         show(cross_validate(task, args.folds, args.rule, args.epochs))
     elif args.command == "drift":
         from .drift import drift
-        try:
-            show(drift(task, Path(args.folder)))
-        except ValueError as error:
-            print(error, file=sys.stderr)
-            return 2
+        show(drift(task, Path(args.folder)))
     elif args.command in ("outside", "decide", "import-folder"):
         from .folder import import_folder
         from .outside import decide, evaluate_outside
-        try:
-            if args.command == "outside":
-                show(evaluate_outside(task, Path(args.folder), args.source))
-            elif args.command == "decide":
-                show(decide(task, args.min_recall, args.max_accuracy_loss, args.min_images))
-            else:
-                report = import_folder(task, Path(args.folder))
-                show({"total": report["total"], "ok": report["ok"], "failed": report["failed"]})
-                return 1 if report["failed"] else 0
-        except ValueError as error:
-            print(error, file=sys.stderr)
-            return 2
+        if args.command == "outside":
+            show(evaluate_outside(task, Path(args.folder), args.source))
+        elif args.command == "decide":
+            show(decide(task, args.min_recall, args.max_accuracy_loss, args.min_images))
+        else:
+            report = import_folder(task, Path(args.folder))
+            show({"total": report["total"], "ok": report["ok"], "failed": report["failed"]})
+            return 1 if report["failed"] else 0
     elif args.command == "predict":
         from .predictor import Predictor
         try:
