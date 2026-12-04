@@ -78,9 +78,9 @@ Paused by the desk on 2026-12-04: `scripts/seeds.py` (pid 35477, seeds 1 to 3, t
 ## Resume exactly
 
 ```bash
-git clone git@github.com:ajayjetty/oj-teach-staging.git oj-teach && cd oj-teach && git switch v2-work
+git clone https://github.com/ajayjetty/oj-teach-staging.git oj-teach && cd oj-teach && git switch v2-work
 python3 -m venv .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/pip install -e ".[train,test]"
-OMP_NUM_THREADS=3 nice -n 19 .venv/bin/python -m pytest -q   # expect 48 passed
+OMP_NUM_THREADS=3 nice -n 19 .venv/bin/python -m pytest -q   # expect 49 passed
 .venv/bin/oj-teach fetch && .venv/bin/oj-teach split          # images, about 2 GB, only for dataset work
 ```
 
