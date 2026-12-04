@@ -90,6 +90,7 @@ On `main` the tests expect 22 passed. Do not retrain or re-run `evaluate` withou
 - Clone `ajayjetty/oj-teach-staging`, then follow the README quickstart. The trained model is in the repo.
 - Dataset images are not in git. Run `oj-teach fetch` to download them (about 2 GB), then `oj-teach split`, which reproduces the committed split.
 - Do not run `oj-teach evaluate` again for this model. The test set has been opened once, and that run is logged in `tasks/image-check/results/test_set_runs.jsonl`.
+- Rule (owner, permanent): all sessions together use at most half the laptop's CPU, memory (8 GB) and power. Train with 2 threads under `nice -n 10` or lower priority, through `"$HOME/Desktop/Claude Projects/OpenJetty-work/heavy-slots/run-heavy.sh" <label> nice -n 10 <command>`, one heavy job on the whole Mac at a time.
 - Rule (owner, 2026-11-30, permanent): no GitHub Actions. Trigger no workflow, add no workflow file, never turn Actions on, never wait for or cite CI. Run checks on the laptop, one heavy job at a time, 3 cores, nice 19, 4 GB, and report the command and result.
 - Rule: commit and push after every step. Nothing goes public without the owner's yes.
 - Work continues on branch `v2-work` (`git switch v2-work`), not `main`. Next work after the V1 gate is V2 in `VERSIONS.md`.
