@@ -15,7 +15,7 @@ Each line says what happens, how often if known, and what to do.
 6. **False alarms.** It wrongly flagged 7 of 248 non-pothole test images.
 7. **Non-road photos are not refused.** The model always answers pothole or no pothole, even for a photo of a cat. How often it says pothole on such images is not measured. In one browser check, a blank grey image scored 0.677 against the 0.747 cutoff, so content-free images can land close to a "pothole" answer.
 8. **The score is not a calibrated probability.** The demo says so. The decision threshold, 0.747, was chosen on validation images to maximize F1.
-9. **One training seed.** Run-to-run variation on the same data has not been measured. Across five cross-validation folds (strict rule) accuracy ranged from 93.9% to 96.6%.
+9. **The cutoff depends on the training run.** Three more seeds on the same data gave 98.6% to 99.5% on the 219 excluded images (the shipped model: 98.2%), but the cutoff chosen on validation ranged from 0.41 to 0.74. A score near the cutoff can flip between runs. Across five cross-validation folds (strict rule) accuracy ranged from 93.9% to 96.6%.
 10. **Some near-duplicates cross sets.** Zero pairs at the 6-bit grouping rule, but a looser check found 23 cross-set pairs touching 4 of 392 test images, some judged by an automated reviewer to be frames from the same drive. The effect on test figures is unmeasured and likely small. *Do:* V2 groups by drive or source, with a looser rule, on a fresh test set.
 11. **Latency excludes decoding.** The 0.45 ms median covers model inference only, on one machine. With decoding, a generated 12-megapixel image took a median of 57 ms (JPEG) and 241 ms (PNG). Real phone photos were not timed.
 

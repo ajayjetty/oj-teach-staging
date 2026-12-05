@@ -38,6 +38,7 @@ Updated: 2026-12-04. **This file is on branch `v2-work`; the hand-test build is 
 | Generated 12-megapixel image, with decoding | median 57 ms JPEG, 241 ms PNG | `results/latency-large.json` |
 | Local server, generated 1600x1200 JPEG | 97.5 requests/s with 1 client, 169.0 with 2; 0 of 200 failed | `results/load.json` |
 | Free tests, rerun 2026-12-03 | `main` 22 passed; `v2-work` 56 passed on 2026-12-04, no failures | `OMP_NUM_THREADS=3 nice -n 19 .venv/bin/python -m pytest -q` |
+| Three more training seeds (1, 2, 3), no test images used | Excluded ambiguous images: 98.6%, 99.5%, 99.1% on 219 (the shipped model: 98.2%). Validation: 96.2%, 97.2%, 97.0%. The chosen cutoff moved from 0.41 to 0.74 | `results/seeds.json`. Only 23 of the 219 are potholes, so this measures stability, not accuracy |
 | Held-out check, rerun 2026-12-03, same model file | 96.4% on 392, every count identical (137, 7, 7, 241); degraded, metadata and excluded figures identical; 2.5 s, 458 MB peak | `results/evaluation-recheck-2026-12-03.json`; the test set's second whole run, logged in `test_set_runs.jsonl` |
 
 Results are under `tasks/image-check/`. Timings were taken on a shared laptop at low priority, with other work running. Drift, outside scoring, the decision rule and folder import are tested on generated images only.
@@ -48,7 +49,7 @@ Results are under `tasks/image-check/`. Timings were taken on a shared laptop at
 - **Real-world accuracy.** The dataset leaks image source, and no outside test set has been run.
 - **Any comparison with a large model.** The step is built and labeled `NOT RUN`. No paid call was made, so accuracy, cost and speed against a large model are unknown.
 - **The right to sell a trained model.** Needs legal review.
-- **Behavior on non-road photos, other platforms, or across training seeds.**
+- **Behavior on non-road photos or other platforms.**
 - **Any level of the quality standard.** Both levels are recorded in `quality/EVIDENCE.md`. Level 1 lacks only the type check (installing a checker is a download). Level 2 has open and partial items.
 
 ## Owner list for V1
@@ -68,12 +69,12 @@ No roadmap item is left that is free and needs no decision. Item 8 is extra work
 6. OWNER decision: container (Docker is not installed here).
 7. A person other than the builder follows the guide.
    OWNER yes to download: a free type checker (mypy), the last open level 1 quality check.
-8. Free, optional: several training seeds, and score calibration from validation images.
+8. Done: three more training seeds and score calibration from validation images.
 9. After V1 passes: review and merge `v2-work`. Also fix the old test count (`15 passed`, should be `22 passed`) in `main`'s `MANUAL_TEST.md`; left alone to keep the hand-test build fixed.
 
 ## Running now
 
-Paused by the desk on 2026-12-04: `scripts/seeds.py` (pid 35477, seeds 1 to 3, test images not used). It used about 80% CPU and the laptop froze. My earlier figure of 29% was wrong: it came from one `ps` reading, which averages CPU over time. Do not resume it until the desk says. The desk released its heavy slot at 11:06; the process is still paused. Results so far would go to `tasks/image-check/results/seeds.json`; none are recorded yet. `scripts/seeds.py` now caps every thread pool at 2 and sets torch inter-op threads to 1 (not yet run, so its CPU use is unmeasured). Rerun only after the desk agrees, with `"$HOME/Desktop/Claude Projects/OpenJetty-work/heavy-slots/run-heavy.sh" oj-teach-seeds nice -n 10 env PYTHONPATH=src .venv/bin/python scripts/seeds.py tasks/image-check 1 2 3`, and watch CPU with `top`, not one `ps` reading.
+Nothing. The seeds run finished on 2026-12-04, 22:53 to 23:12. The old paused process was stopped first, and a watcher would have stopped the new run above 60% of the Mac's memory in use or at 6:45 am. Peak memory in use was 60%, for the whole Mac. Results are in the table above.
 
 ## Resume exactly
 
