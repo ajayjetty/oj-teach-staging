@@ -46,13 +46,19 @@ class SmallNet(nn.Module):
 
 
 def load_images(task: Task, rows: list[dict[str, str]]) -> tuple[np.ndarray, np.ndarray]:
-    images = []
-    for row in rows:
+    """Fill one array image by image, so memory holds the images once, not twice."""
+    if not rows:
+        raise ValueError("There are no images to load.")
+    images: np.ndarray | None = None
+    for index, row in enumerate(rows):
         with Image.open(task.images_dir / f"{row['sha256']}.png") as image:
-            images.append(to_array(image))
+            pixels = to_array(image)
+        if images is None:
+            images = np.empty((len(rows), *pixels.shape), dtype=np.uint8)
+        images[index] = pixels
     positive = task.labels[1]
     labels = np.array([1 if row["label"] == positive else 0 for row in rows], dtype=np.int64)
-    return np.stack(images), labels
+    return images, labels
 
 
 def equalize_quality(image: np.ndarray, rng: np.random.Generator) -> np.ndarray:

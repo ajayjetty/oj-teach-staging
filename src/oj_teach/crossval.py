@@ -71,9 +71,9 @@ def cross_validate(task: Task, folds: int = 5, rule: str = "strict", epochs: int
     split = read_json(task.split_path)
     rows = split["splits"]["train"] + split["splits"]["validation"]
     images, labels = load_images(task, rows)
-    pictures = [Image.fromarray(image) for image in images]
     groups = grouping(
-        np.stack([dhash(p) for p in pictures]), np.stack([thumbnail(p) for p in pictures]),
+        np.stack([dhash(Image.fromarray(image)) for image in images]),
+        np.stack([thumbnail(Image.fromarray(image)) for image in images]),
         task.config["split"]["near_duplicate_bits"], rule == "strict",
     )
     seed = task.config["train"]["seed"]

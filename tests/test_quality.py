@@ -207,3 +207,26 @@ def test_stopped_training_resumes_to_the_same_model(trained, tmp_path, monkeypat
     assert all(torch.equal(a, b) for a, b in zip(whole.state_dict().values(), resumed.state_dict().values()))
     other = trainer.fit(task, tx, ty, vx, vy, 1, 8, checkpoint=saved)[2]
     assert other["resumed_after_epoch"] is None and other["checkpoint"] != facts["checkpoint"]
+
+
+def test_loading_images_does_not_double_memory(tmp_path):
+    import tracemalloc
+    import numpy as np
+    from PIL import Image
+    from oj_teach.task import Task
+    from oj_teach.train import load_images
+    root = tmp_path / "tasks" / "tiles"
+    root.mkdir(parents=True)
+    (root / "task.json").write_text('{"name": "tiles", "positive_label": "p", "negative_label": "n"}')
+    task = Task.load(root)
+    task.images_dir.mkdir(parents=True)
+    rows, pixels = [], np.random.default_rng(0).integers(0, 256, (300, 64, 64, 3), dtype=np.uint8)
+    for index, image in enumerate(pixels):
+        Image.fromarray(image).save(task.images_dir / f"{index}.png")
+        rows.append({"sha256": str(index), "label": "p" if index % 3 else "n"})
+    tracemalloc.start()
+    images, labels = load_images(task, rows)
+    peak = tracemalloc.get_traced_memory()[1]
+    tracemalloc.stop()
+    assert np.array_equal(images, pixels) and labels.tolist() == [int(bool(i % 3)) for i in range(300)]
+    assert peak < 1.25 * images.nbytes, f"peak {peak} bytes for {images.nbytes} bytes of images"

@@ -13,7 +13,7 @@ Commands run from the repo folder. `rules` means `python scripts/check_rules.py`
 | B1 strict type check | **Not run** | No type checker is installed, and installing one is a download. All 87 functions in `src` have typed arguments and returns |
 | B3 typed values | Not applicable | No database. Results are JSON numbers with the unit in the field name |
 | B5 no hidden failure | Pass | `rules`: 4 handlers that neither raise nor return, each reviewed in the script |
-| C2 suite green | Pass | `suite`: 55 passed here; 22 passed on `main` on 2026-12-03 |
+| C2 suite green | Pass | `suite`: 56 passed here; 22 passed on `main` on 2026-12-03 |
 | F3 a tool not offered cannot run | Not applicable | The large model is offered one answer field and no action |
 | F4 nothing leaves without a yes | Pass | `test_nothing_is_sent_without_an_explicit_paid_run` |
 | F5 nothing is sent twice | Pass | `test_every_paid_call_is_recorded_and_none_is_repeated`. A call that failed is sent again on the next run |
@@ -63,4 +63,4 @@ Commands run from the repo folder. `rules` means `python scripts/check_rules.py`
 
 ## Full suite
 
-2026-12-04, the commit that adds this line, through the laptop's heavy-job slot, 2 threads: `55 passed, 8 warnings in 21.85s`. The warnings are PyTorch notices about its older export method.
+2026-12-04, the commit that adds this line, through the laptop's heavy-job slot, 2 threads: `56 passed, 8 warnings in 18.08s`. The warnings are PyTorch notices about its older export method.
