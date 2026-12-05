@@ -1,6 +1,12 @@
 # STATUS
 
-Updated: 2026-12-04. **This file is on branch `v2-work`; the hand-test build is `main` at `6119672` and is unchanged.** Private staging repo: `ajayjetty/oj-teach-staging`. Nothing is published.
+Updated: 2026-12-05. **This file is on branch `v2-work`; the hand-test build is `main` at `6119672` and is unchanged.** Private staging repo: `ajayjetty/oj-teach-staging`. Nothing is published.
+
+| Built | AI or real-data test | Hand test | State | Next | Only Ajay decides |
+|---|---|---|---|---|---|
+| Yes: V1, plus early V2 work on `v2-work` | Held-out test 96.4% on 392 images ([METRICS.md](METRICS.md)). No outside photos, no large-model run | Not done | Open | Hand test, then the `v0.1.0` tag | Hand test, outside photos, a budget for the comparison, the mypy download |
+
+Tests: `OMP_NUM_THREADS=3 nice -n 19 .venv/bin/python -m pytest -q`, 56 passed on `v2-work` on 2026-12-04.
 
 **V1 gate: NOT PASSED.** All build work is done. It waits for the owner's hand test (`HAND-TEST.md`, 5 cases, about 15 minutes; the longer `MANUAL_TEST.md` is optional) and then the `v0.1.0` tag.
 

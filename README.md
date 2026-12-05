@@ -88,7 +88,20 @@ nice -n 15 .venv/bin/oj-teach train
 
 `fetch` downloads about 2 GB and keeps about 93 MB of resized images. Each run of `evaluate` is logged, because repeatedly checking the test set weakens it.
 
+## What it does not do
+
+It does not refuse photos that are not of roads.
+It does not give a calibrated probability.
+It has not been compared with a large model.
+It is not for safety decisions.
+
+## Tests
+
+`.venv/bin/python -m pytest -q` runs 56 tests with no network and no key. All 56 passed on 2026-12-04. Checks against the quality standard are in [quality/EVIDENCE.md](quality/EVIDENCE.md).
+
 ## Documentation
+
+- [Metrics](METRICS.md)
 
 - [Build your own task](docs/GUIDE.md)
 - [Architecture](ARCHITECTURE.md)

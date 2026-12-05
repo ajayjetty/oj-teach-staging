@@ -12,6 +12,7 @@
 - Known failures print one plain line instead of an error dump.
 - Training saves its whole state after every epoch, and a stopped run resumes to the same model.
 - Training images are loaded into one array as they are read, so memory holds them once, not twice.
+- `METRICS.md`: every measured result with its date, data, baseline and pre-written rule.
 - Build checks (`scripts/check_rules.py`) and locked versions (`requirements.lock`).
 
 ## Unreleased (V1, not tagged)

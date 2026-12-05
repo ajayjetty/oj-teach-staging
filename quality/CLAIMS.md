@@ -34,3 +34,10 @@
 | There is no measured claim here | Limit |
 | `fetch` downloads about 2 GB and keeps about 93 MB | Measured 2026-12-04: `tasks/image-check/manifest.json` sizes add to 2.04 GB; the kept images use 93 MB on disk |
 | Each run of `evaluate` is logged | `test_each_evaluation_is_logged` |
+| It does not refuse photos that are not of roads | Limit |
+| It does not give a calibrated probability | Limit |
+| It has not been compared with a large model | `test_steps_called_unrun_have_no_result` |
+| It is not for safety decisions | Limit |
+| runs 56 tests with no network and no key | `quality/EVIDENCE.md` |
+| All 56 passed on 2026-12-04 | `quality/EVIDENCE.md` |
+| Checks against the quality standard are in | Instruction |
