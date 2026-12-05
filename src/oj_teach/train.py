@@ -1,9 +1,12 @@
 """Train a small CNN from scratch on CPU. No pretrained weights."""
 from __future__ import annotations
 
+import hashlib
 import io
 import json
+import os
 import time
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -92,11 +95,36 @@ def predict_scores(model: nn.Module, images: np.ndarray, batch_size: int = 64) -
     return np.concatenate(scores)
 
 
+def run_key(
+    settings: dict[str, Any], seed: int, epochs: int,
+    train_x: np.ndarray, train_y: np.ndarray, val_x: np.ndarray, val_y: np.ndarray,
+) -> str:
+    """Identifies one training run: its settings, seed, length, training code and exact images and labels."""
+    digest = hashlib.sha256(json.dumps([settings, seed, epochs, torch.__version__], sort_keys=True).encode())
+    digest.update(Path(__file__).read_bytes())
+    for array in (train_x, train_y, val_x, val_y):
+        digest.update(np.ascontiguousarray(array).tobytes())
+    return digest.hexdigest()
+
+
+def save_atomically(path: Path, state: dict[str, Any]) -> None:
+    """A stop during saving leaves the previous checkpoint whole."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    partial = path.with_suffix(".partial")
+    torch.save(state, partial)
+    os.replace(partial, path)
+
+
 def fit(
     task: Task, train_x: np.ndarray, train_y: np.ndarray, val_x: np.ndarray, val_y: np.ndarray,
-    epochs: int | None, seed: int,
+    epochs: int | None, seed: int, checkpoint: Path | None = None,
 ) -> tuple[SmallNet, float, dict[str, Any]]:
-    """Train, keep the best validation epoch, pick the threshold on validation only."""
+    """Train, keep the best validation epoch, pick the threshold on validation only.
+
+    With `checkpoint`, the whole training state is saved after every epoch, and a stopped run
+    continues from its last saved epoch to the same model an unstopped run would give. The file
+    name gets the run's key added, so a different run never reuses or blocks another's state.
+    """
     settings = task.config["train"]
     torch.set_num_threads(int(settings["threads"]))
     torch.manual_seed(seed)
@@ -114,9 +142,26 @@ def fit(
     loss_function = nn.BCEWithLogitsLoss(pos_weight=positive_weight)
 
     best_state, best_f1, best_epoch = None, -1.0, -1
-    history = []
+    history: list[dict[str, Any]] = []
+    first_epoch, earlier_seconds, resumed_after = 0, 0.0, None
+    run = run_key(settings, seed, total_epochs, train_x, train_y, val_x, val_y)
+    if checkpoint is not None:
+        checkpoint = checkpoint.with_name(f"{checkpoint.stem}-{run[:16]}{checkpoint.suffix}")
+    if checkpoint is not None and checkpoint.exists():
+        state = torch.load(checkpoint, map_location="cpu")
+        if state["run"] != run:
+            raise ValueError(f"The checkpoint {checkpoint} does not match its own run key.")
+        model.load_state_dict(state["model"])
+        optimizer.load_state_dict(state["optimizer"])
+        scheduler.load_state_dict(state["scheduler"])
+        rng.bit_generator.state = state["numpy_rng"]
+        torch.set_rng_state(state["torch_rng"])
+        best_state, best_f1, best_epoch = state["best_state"], state["best_f1"], state["best_epoch"]
+        history, first_epoch, earlier_seconds = state["history"], state["epoch"], state["seconds"]
+        resumed_after = first_epoch
+        print(json.dumps({"resumed_after_epoch": first_epoch}), flush=True)
     started = time.perf_counter()
-    for epoch in range(total_epochs):
+    for epoch in range(first_epoch, total_epochs):
         model.train()
         order = rng.permutation(len(train_x))
         losses = []
@@ -139,6 +184,14 @@ def fit(
             best_f1 = report["f1"] or 0.0
             best_epoch = epoch + 1
             best_state = {key: value.clone() for key, value in model.state_dict().items()}
+        if checkpoint is not None:
+            save_atomically(checkpoint, {
+                "run": run, "epoch": epoch + 1, "model": model.state_dict(), "optimizer": optimizer.state_dict(),
+                "scheduler": scheduler.state_dict(), "numpy_rng": rng.bit_generator.state,
+                "torch_rng": torch.get_rng_state(), "best_state": best_state, "best_f1": best_f1,
+                "best_epoch": best_epoch, "history": history,
+                "seconds": earlier_seconds + time.perf_counter() - started,
+            })
 
     if best_state is None:
         raise RuntimeError("Training produced no usable epoch.")
@@ -149,7 +202,9 @@ def fit(
         "epochs": total_epochs,
         "best_epoch": best_epoch,
         "validation": classification_report(val_y, scores, threshold),
-        "train_seconds": time.perf_counter() - started,
+        "train_seconds": earlier_seconds + time.perf_counter() - started,
+        "resumed_after_epoch": resumed_after,
+        "checkpoint": str(checkpoint) if checkpoint is not None else None,
         "history": history,
     }
 
@@ -160,7 +215,9 @@ def train(task: Task, epochs: int | None = None) -> dict[str, Any]:
     split = read_json(task.split_path)
     train_x, train_y = load_images(task, split["splits"]["train"])
     val_x, val_y = load_images(task, split["splits"]["validation"])
-    model, threshold, facts = fit(task, train_x, train_y, val_x, val_y, epochs, settings["seed"])
+    model, threshold, facts = fit(
+        task, train_x, train_y, val_x, val_y, epochs, settings["seed"], task.checkpoint_dir / "train.pt"
+    )
     task.model_dir.mkdir(parents=True, exist_ok=True)
     torch.save(model.state_dict(), task.model_dir / "model.pt")
     summary = {
@@ -170,6 +227,7 @@ def train(task: Task, epochs: int | None = None) -> dict[str, Any]:
         "threshold": threshold,
         "threads": int(settings["threads"]),
         **facts,
+        "checkpoint": str(Path(facts["checkpoint"]).relative_to(task.root.parent.parent)),
     }
     write_json(task.results_dir / "train.json", summary)
     return summary

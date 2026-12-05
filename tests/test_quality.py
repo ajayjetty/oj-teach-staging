@@ -176,3 +176,34 @@ def test_each_evaluation_is_logged(trained, tmp_path):
 def test_steps_called_unrun_have_no_result():
     results = ROOT / "tasks/image-check/results"
     assert not (results / "comparison.json").exists() and not (results / "outside.json").exists()
+
+
+def test_stopped_training_resumes_to_the_same_model(trained, tmp_path, monkeypatch):
+    import torch
+    from oj_teach import train as trainer
+    task = trained[0]
+    split = json.loads(task.split_path.read_text())["splits"]
+    tx, ty = trainer.load_images(task, split["train"])
+    vx, vy = trainer.load_images(task, split["validation"])
+    whole, whole_threshold, whole_facts = trainer.fit(task, tx, ty, vx, vy, 4, 7)
+
+    saved = tmp_path / "run.pt"
+    real_scores, calls = trainer.predict_scores, []
+
+    def stop_in_epoch_three(*args, **kwargs):
+        calls.append(1)
+        if len(calls) == 3:
+            raise KeyboardInterrupt
+        return real_scores(*args, **kwargs)
+
+    monkeypatch.setattr(trainer, "predict_scores", stop_in_epoch_three)
+    with pytest.raises(KeyboardInterrupt):
+        trainer.fit(task, tx, ty, vx, vy, 4, 7, checkpoint=saved)
+    monkeypatch.setattr(trainer, "predict_scores", real_scores)
+    resumed, threshold, facts = trainer.fit(task, tx, ty, vx, vy, 4, 7, checkpoint=saved)
+
+    assert facts["resumed_after_epoch"] == 2 and whole_facts["resumed_after_epoch"] is None
+    assert threshold == whole_threshold and facts["history"] == whole_facts["history"]
+    assert all(torch.equal(a, b) for a, b in zip(whole.state_dict().values(), resumed.state_dict().values()))
+    other = trainer.fit(task, tx, ty, vx, vy, 1, 8, checkpoint=saved)[2]
+    assert other["resumed_after_epoch"] is None and other["checkpoint"] != facts["checkpoint"]

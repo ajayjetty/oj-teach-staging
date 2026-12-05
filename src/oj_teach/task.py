@@ -75,6 +75,11 @@ class Task:
         return self.data_dir / "images"
 
     @property
+    def checkpoint_dir(self) -> Path:
+        """Training checkpoints. Outside git, beside the images."""
+        return self.data_dir / "checkpoints"
+
+    @property
     def fetch_report_path(self) -> Path:
         return self.data_dir / "fetch_report.json"
 

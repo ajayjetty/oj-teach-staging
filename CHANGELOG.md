@@ -10,6 +10,7 @@
 - Importing a photo folder refuses to replace a downloaded dataset's file list.
 - A broken `task.json` is named, with the missing setting.
 - Known failures print one plain line instead of an error dump.
+- Training saves its whole state after every epoch, and a stopped run resumes to the same model.
 - Build checks (`scripts/check_rules.py`) and locked versions (`requirements.lock`).
 
 ## Unreleased (V1, not tagged)

@@ -27,7 +27,7 @@ ex, ey = load_images(task, split["excluded_rows"])
 out_path = task.results_dir / "seeds.json"
 runs = read_json(out_path)["runs"] if out_path.exists() else []
 for seed in seeds:
-    model, threshold, facts = fit(task, tx, ty, vx, vy, None, seed)
+    model, threshold, facts = fit(task, tx, ty, vx, vy, None, seed, task.checkpoint_dir / f"seed-{seed}.pt")
     runs.append({"seed": seed, "threshold": threshold, "best_epoch": facts["best_epoch"],
                  "train_seconds": facts["train_seconds"], "validation_chosen_on": facts["validation"],
                  "excluded_never_used": classification_report(ey, predict_scores(model, ex), threshold)})

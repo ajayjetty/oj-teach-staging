@@ -89,7 +89,7 @@ def cross_validate(task: Task, folds: int = 5, rule: str = "strict", epochs: int
         fit_on = (fold_of != fold) & (fold_of != choose)
         model, threshold, _ = fit(
             task, images[fit_on], labels[fit_on], images[fold_of == choose], labels[fold_of == choose],
-            epochs, seed + fold,
+            epochs, seed + fold, task.checkpoint_dir / f"crossval-{rule}-{folds}-fold{fold}.pt",
         )
         held = fold_of == fold
         scores = predict_scores(model, images[held])

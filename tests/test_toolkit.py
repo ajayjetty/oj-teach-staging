@@ -137,6 +137,7 @@ def test_pipeline_learns_and_holds_out(trained):
     split = read_json(task.split_path)
     sets = {name: {row["sha256"] for row in rows} for name, rows in split["splits"].items()}
     assert not (sets["train"] & sets["test"] or sets["train"] & sets["validation"] or sets["validation"] & sets["test"])
+    assert read_json(task.results_dir / "train.json")["checkpoint"].startswith("data/toy/checkpoints/train-")
     result = evaluate(task)
     assert result["held_out_test"]["n"] == len(sets["test"])
     assert result["held_out_test"]["accuracy"] >= 0.8

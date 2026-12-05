@@ -55,9 +55,9 @@ def test_crossval_never_uses_test_or_scored_fold_in_choices(trained, tmp_path, m
         loaded.extend(r["sha256"] for r in rows)
         return real_load(task_, rows)
 
-    def fit(task_, tx, ty, vx, vy, epochs, seed):
+    def fit(task_, tx, ty, vx, vy, epochs, seed, checkpoint=None):
         chosen.append({x.tobytes() for x in np.concatenate([tx, vx])})
-        return real_fit(task_, tx, ty, vx, vy, epochs, seed)
+        return real_fit(task_, tx, ty, vx, vy, epochs, seed, checkpoint)
 
     def predict(model, images):
         scored.append({x.tobytes() for x in images})
