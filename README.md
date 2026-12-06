@@ -89,3 +89,7 @@ nice -n 15 .venv/bin/oj-teach train
 ## License
 
 The code is MIT. The dataset is not part of this repo and keeps its own license, CC BY 4.0. See the [dataset card](tasks/image-check/DATASET_CARD.md) for attribution and the open question about selling a trained model.
+
+## Contact
+
+Questions, issues or enterprise use: hello@openjetty.ai
