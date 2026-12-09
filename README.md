@@ -86,6 +86,17 @@ nice -n 15 .venv/bin/oj-teach train
 - [Status](STATUS.md), [Roadmap](ROADMAP.md), [Versions](VERSIONS.md), [Tasks](TASKS.md)
 - [Contributing](CONTRIBUTING.md), [Security](SECURITY.md), [Code of conduct](CODE_OF_CONDUCT.md), [Changelog](CHANGELOG.md)
 
+## Learn more
+
+On openjetty.ai, by Ajay Jetty:
+
+- [How OJ Teach works: the pipeline, the worked example and its results](https://www.openjetty.ai/products/oj-teach)
+
+Blog posts:
+
+- [How OJ Teach is built: a small model you own, for one job](https://www.openjetty.ai/blog/how-oj-teach-is-built)
+- [OJ Teach: a small image model for one job](https://www.openjetty.ai/blog/oj-teach-small-image-models-for-one-job)
+
 ## License
 
 The code is MIT. The dataset is not part of this repo and keeps its own license, CC BY 4.0. See the [dataset card](tasks/image-check/DATASET_CARD.md) for attribution and the open question about selling a trained model.
